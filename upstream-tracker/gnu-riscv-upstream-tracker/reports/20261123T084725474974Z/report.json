@@ -1,0 +1,3016 @@
+{
+  "schema_version": 1,
+  "window": {
+    "since": "2026-11-15T07:47:38Z",
+    "until": "2026-11-23T08:47:25Z"
+  },
+  "generated_at": "2026-11-23T08:47:25Z",
+  "repositories": [
+    {
+      "repo": "RTEMS/sourceware-mirror-binutils-gdb",
+      "branch": "master",
+      "status": "ok",
+      "since": "2026-11-15T07:47:38Z",
+      "until": "2026-11-23T08:47:25Z",
+      "collected": 70,
+      "new": 64
+    },
+    {
+      "repo": "gcc-mirror/gcc",
+      "branch": "master",
+      "status": "ok",
+      "since": "2026-11-15T07:47:38Z",
+      "until": "2026-11-23T08:47:25Z",
+      "collected": 299,
+      "new": 277
+    },
+    {
+      "repo": "sailfishos-mirror/glibc",
+      "branch": "master",
+      "status": "ok",
+      "since": "2026-11-15T07:47:38Z",
+      "until": "2026-11-23T08:47:25Z",
+      "collected": 22,
+      "new": 22
+    }
+  ],
+  "counts": {
+    "total": 65,
+    "high": 29,
+    "medium": 31,
+    "low": 5,
+    "packaging_candidates": 45,
+    "llm": 0,
+    "rules_only": 65
+  },
+  "warnings": [
+    "LLM 请求失败或响应无效，使用规则结果。",
+    "RTEMS/sourceware-mirror-binutils-gdb：轻量标签没有独立时间，只能用所指提交的时间代替。",
+    "gcc-mirror/gcc：轻量标签没有独立时间，只能用所指提交的时间代替。",
+    "分页在第 1 页停止，元数据覆盖不完整。"
+  ],
+  "items": [
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "0edfdff3040104bb95feebf4c83d4eed71564d5f",
+        "title": "RISC-V: Tune the jump-table threshold for C9501 and SpacemiT X100",
+        "body": "Set the jump-table threshold to 11 when optimizing for speed on C9501\nand SpacemiT X100 (K3).  The eight-way character set dispatch in\nCPython 3.11.15 then uses conditional branches, avoiding a table load\nand an indirect jump.  Keep the generic threshold for other cores and\nfor functions compiled with -Os or -Oz.\n\nKeep the eight-way switch in pr126236.c eligible for a jump table so\nthe test continues to exercise vsetvl on shared jump-table edges.\n\nPyBench relative gains are positive when elapsed time decreases.\n\n  Case                             K3    C9501\n  --------------------------  -------  -------\n  Geomean (58 cases)           +0.89%   +1.35%\n\nCases that ran more than 5% faster or slower on C9501\n\n  Case                             K3    C9501\n  --------------------------  -------  -------\n  CompareUnicode               +1.57%  +14.02%\n  UnicodeSlicing               -1.53%  +12.21%\n  CompareFloats               +17.54%  +10.84%\n  CreateStringsWithConcat      -2.68%  +10.38%\n  StringSlicing                -1.85%  +10.32%\n  CreateUnicodeWithConcat      -3.17%   +9.97%\n  TryExcept                   -13.45%   +9.76%\n  SmallLists                   +1.33%   +5.34%\n  CompareIntegers             +26.47%   +5.30%\n  ComplexPythonFunctionCalls   +0.67%   -5.26%\n\nSPEC CPU2017 Integer testing on C9501 showed only a very small gain,\nmainly in perlbench_r, with no clear overall regression.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.cc (riscv_tune_param): Add case_values_threshold.\n\t(generic_ooo_tune_info): Use the generic threshold.\n\t(xt_c9501_tune_info, spacemit_x100_tune_info): Use 11.\n\t(riscv_case_values_threshold): New function.\n\t(TARGET_CASE_VALUES_THRESHOLD): Define.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/case-values-threshold-1.c: New test.\n\t* gcc.target/riscv/case-values-threshold-2.c: New test.\n\t* gcc.target/riscv/case-values-threshold-3.c: New test.\n\t* gcc.target/riscv/case-values-threshold-4.c: New test.\n\t* gcc.target/riscv/case-values-threshold-5.c: New test.\n\t* gcc.target/riscv/case-values-threshold-6.c: New test.\n\t* gcc.target/riscv/rvv/vsetvl/pr126236.c: Keep the shared jump table.",
+        "author": "majin2020",
+        "timestamp": "2026-11-21T07:55:58Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/0edfdff3040104bb95feebf4c83d4eed71564d5f",
+        "files": [
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/case-values-threshold-1.c",
+          "gcc/testsuite/gcc.target/riscv/case-values-threshold-2.c",
+          "gcc/testsuite/gcc.target/riscv/case-values-threshold-3.c",
+          "gcc/testsuite/gcc.target/riscv/case-values-threshold-4.c",
+          "gcc/testsuite/gcc.target/riscv/case-values-threshold-5.c",
+          "gcc/testsuite/gcc.target/riscv/case-values-threshold-6.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/vsetvl/pr126236.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:k3",
+          "keyword:hardware:spacemit",
+          "keyword:hardware:tune",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/case-values-threshold-1.c",
+          "path:gcc/testsuite/gcc.target/riscv/case-values-threshold-2.c",
+          "path:gcc/testsuite/gcc.target/riscv/case-values-threshold-3.c",
+          "path:gcc/testsuite/gcc.target/riscv/case-values-threshold-4.c",
+          "path:gcc/testsuite/gcc.target/riscv/case-values-threshold-5.c",
+          "path:gcc/testsuite/gcc.target/riscv/case-values-threshold-6.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/vsetvl/pr126236.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "88f95ebe13064c5745d2571bf19b09ba641bf6fe",
+        "title": "[RISC-V] Drop duplicated Zihpm extension from spacemit-x60 core definition",
+        "body": "Of course what should have been a trivially correct patch tripped a build time\nfailure.\n\nEssentially a missing extension was added to the rva22 profile.  That caused\nthe extension to be duplicated for the K1 design since it builds on the rva22\nprofile and explicitly added Zihpm.  The duplication showed up when\nbootstrapping on the K1 in my tester.\n\nThe fix is trivial, remove the duplicate.  The K1 build has finished\nbootstrapping and is now into testing phase, so we should be back in business.\n\nGiven it was a bootstrap failure and flagged during the build itself, there's\nno need for a new testcase here.  Pushing to the trunk.\n\ngcc/\n\t* config/riscv/riscv-cores.def (spacemit-x60): Drop Zihmp that is now\n\ta duplicate.",
+        "author": "JeffreyALaw",
+        "timestamp": "2026-11-21T04:33:40Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/88f95ebe13064c5745d2571bf19b09ba641bf6fe",
+        "files": [
+          "gcc/config/riscv/riscv-cores.def"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:added",
+          "keyword:hardware:spacemit",
+          "keyword:isa-extension:extension",
+          "keyword:profile-abi:profile",
+          "keyword:profile-abi:rva22",
+          "path:gcc/config/riscv/riscv-cores.def",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "f7c5b126b8564cb63c9c106e763036453c1add37",
+        "title": "[PATCH 1/1] RISC-V: Add fminmax insn type",
+        "body": "Floating-point min/max instructions currently use the \"fmove\" type, so a\npipeline description cannot give them a latency different from a register\nmove.  Add a separate \"fminmax\" insn type and use it for the fmin/fmax\npatterns.  Every existing scheduling model that reserved \"fmove\" now\nreserves \"fminmax\" in the same way, so current scheduling does not change.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.md (type): Add fminmax.\n\t(fminm<mode>3, fmaxm<mode>3, fmin<mode>3, fmax<mode>3)\n\t(smin<mode>3, smax<mode>3): Use fminmax type.\n\t* config/riscv/andes-23-series.md (andes_23_fpu_move): Add fminmax.\n\t* config/riscv/andes-25-series.md (andes_25_fpu_move): Likewise.\n\t* config/riscv/andes-45-series.md (andes_45_fpu_move): Likewise.\n\t* config/riscv/arcv-rhx100.md (arcv_rhx100_xfer): Likewise.\n\t* config/riscv/arcv-rmx100.md (arcv_rmx100_xfer): Likewise.\n\t* config/riscv/generic-ooo.md (generic_ooo_float_move): Likewise.\n\t* config/riscv/generic.md (generic_xfer): Likewise.\n\t* config/riscv/mips-p8700.md (mips_p8700_fpu_fabs): Likewise.\n\t* config/riscv/sifive-7.md (sifive_7_fp_other): Likewise.\n\t* config/riscv/sifive-p400.md (sifive_p400_fmove): Likewise.\n\t* config/riscv/sifive-p600.md (sifive_p600_fmove): Likewise.\n\t* config/riscv/spacemit-x60.md (spacemit_x60_fcvt): Likewise.\n\t* config/riscv/tt-ascalon-d8.md (tt_ascalon_d8_float_move): Likewise.\n\t* config/riscv/xiangshan.md (xiangshan_f2f): Likewise.\n\t* config/riscv/xt-c908.md (xt_c908_fcvt): Likewise.\n\t* config/riscv/mips-i8500.md: Split out fminmax to its own 2c reservation.\n\tChange basic move reservation to 1c.\n\nCo-authored-by: Jeff Law  <jeffrey.law@oss.qualcomm.com>",
+        "author": "tclin914",
+        "timestamp": "2026-11-20T23:33:35Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/f7c5b126b8564cb63c9c106e763036453c1add37",
+        "files": [
+          "gcc/config/riscv/andes-23-series.md",
+          "gcc/config/riscv/andes-25-series.md",
+          "gcc/config/riscv/andes-45-series.md",
+          "gcc/config/riscv/arcv-rhx100.md",
+          "gcc/config/riscv/arcv-rmx100.md",
+          "gcc/config/riscv/generic-ooo.md",
+          "gcc/config/riscv/generic.md",
+          "gcc/config/riscv/mips-i8500.md",
+          "gcc/config/riscv/mips-p8700.md",
+          "gcc/config/riscv/riscv.md",
+          "gcc/config/riscv/sifive-7.md",
+          "gcc/config/riscv/sifive-p400.md",
+          "gcc/config/riscv/sifive-p600.md",
+          "gcc/config/riscv/spacemit-x60.md",
+          "gcc/config/riscv/tt-ascalon-d8.md",
+          "gcc/config/riscv/xiangshan.md",
+          "gcc/config/riscv/xt-c908.md"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:spacemit",
+          "path:gcc/config/riscv/andes-23-series.md",
+          "path:gcc/config/riscv/andes-25-series.md",
+          "path:gcc/config/riscv/andes-45-series.md",
+          "path:gcc/config/riscv/arcv-rhx100.md",
+          "path:gcc/config/riscv/arcv-rmx100.md",
+          "path:gcc/config/riscv/generic-ooo.md",
+          "path:gcc/config/riscv/generic.md",
+          "path:gcc/config/riscv/mips-i8500.md",
+          "path:gcc/config/riscv/mips-p8700.md",
+          "path:gcc/config/riscv/riscv.md",
+          "path:gcc/config/riscv/sifive-7.md",
+          "path:gcc/config/riscv/sifive-p400.md",
+          "path:gcc/config/riscv/sifive-p600.md",
+          "path:gcc/config/riscv/spacemit-x60.md",
+          "path:gcc/config/riscv/tt-ascalon-d8.md",
+          "path:gcc/config/riscv/xiangshan.md",
+          "path:gcc/config/riscv/xt-c908.md",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "1c6bee45b4c3d9f2500430371ef61d9487a5b8e7",
+        "title": "[PATCH v2] RISC-V: Allow IRA to allocate FPR to integer modes",
+        "body": "his is based on Zhijin Zeng's v3 patch\n(https://gcc.gnu.org/pipermail/gcc-patches/2025-January/673406.html).\nThis commit modifies riscv_can_change_mode_class and\nriscv_hard_regno_mode_ok to allow IRA to allocate an FPR to a pseudo\nthat is used in a interger mode in some places.\n\nA typical scenario would be cases with bit-level uses of floating-point\nvariables.  The current IRA can only allocate them in GPRs, and any FP\nuse of it would create a new FPR reload, which can lead to lots of\nredundant fmv.d.x instructions in the function.  The attached case\n(LLM-generated) is a reduced one that can still show the underlying\nissue.\n\nI am not using Zhijin's original testcase in this version because\nregister renaming has accidentally helped eliminate the redundant fmv\ninstructions in that case.\n\nAlso note that the tiebility change in that patch is not included in\nthis version.  We found that change can lead to more regressions and\nwould require special handling.  Nonetheless, we found one redundant\nfmv.x.d instruction in our complete lgamma case downstream, not verified\nwith the trunk though, which can be eliminated with the tieability\nchange.  (After all, FP and integer modes being tieable makes it hard\ntrack separate live ranges of integer uses and FP uses of the same\nvariable.)  We may submit a separate tieability patch after gathering\nenough evidence that this could lead to real performance issues.\n\nThe earlier version failed to handle xtheadfmemidx correctly, and this\nversion contains a fix for that route.  A local Sashiko review found a\npreexisting issue in th_memidx_classify_address_index, for which after\nconfirming I will send a separate patch as it is not directly related to\nthis.\n\nRegtested on rv64gcv and rv32gcv, no regression.\n\nAssisted-by: Codex\nCo-authored-by: Zhijin Zeng <zhijin.zeng@spacemit.com>\n\ngcc/ChangeLog:\n\n\t* config/riscv/constraints.md (th_m_fpr): New constraint for FPR\n\tload/store.\n\t* config/riscv/riscv.cc (riscv_hard_regno_mode_ok): Allow SImode\n\tand DImode in GPRs.\n\t(riscv_can_change_mode_class): Allow mode changing between\n\tinteger and FP modes.\n\t* config/riscv/riscv.md: Add f,f constraints to SI and HI moves.\n\t* config/riscv/thead.cc (th_fmemidx_output_index): Take into\n\taccount the scenario where MODE is integral.\n\t(th_output_move): Remove instruction class conditions.\n\t* config/riscv/vector.md: Restore X constraint for vr,vr LRA\n\tmove patterns to prevent ICE caused by FPR-allocated scratch.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fmv-lgamma.c: New test.\n\t* gcc.target/riscv/xtheadmemidx-fpr-int-1.c: New test.\n\t* gcc.target/riscv/xtheadmemidx-fpr-int-2.c: New test.\n\t* gcc.target/riscv/xtheadmemidx-fpr-int.h: New test.",
+        "author": "garthlei",
+        "timestamp": "2026-11-20T23:27:24Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/1c6bee45b4c3d9f2500430371ef61d9487a5b8e7",
+        "files": [
+          "gcc/config/riscv/constraints.md",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/config/riscv/riscv.md",
+          "gcc/config/riscv/thead.cc",
+          "gcc/config/riscv/vector.md",
+          "gcc/testsuite/gcc.target/riscv/fmv-lgamma.c",
+          "gcc/testsuite/gcc.target/riscv/xtheadmemidx-fpr-int-1.c",
+          "gcc/testsuite/gcc.target/riscv/xtheadmemidx-fpr-int-2.c",
+          "gcc/testsuite/gcc.target/riscv/xtheadmemidx-fpr-int.h"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:spacemit",
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/constraints.md",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/config/riscv/riscv.md",
+          "path:gcc/config/riscv/thead.cc",
+          "path:gcc/config/riscv/vector.md",
+          "path:gcc/testsuite/gcc.target/riscv/fmv-lgamma.c",
+          "path:gcc/testsuite/gcc.target/riscv/xtheadmemidx-fpr-int-1.c",
+          "path:gcc/testsuite/gcc.target/riscv/xtheadmemidx-fpr-int-2.c",
+          "path:gcc/testsuite/gcc.target/riscv/xtheadmemidx-fpr-int.h",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "23022fdcd5ca8439049cca24b8c7d91f8fec9362",
+        "title": "[PATCH] RISC-V: Add memory-pair scheduling priorities",
+        "body": "Group eligible scalar memory accesses by register file, access kind,\nmode and base register.  Reuse the memory-pair rules to choose their\noffset order, preferring increasing offsets for bidirectional candidates.\nUse the common scheduling fusion pass gate.  Leave final pair\nrecognition to the macro-fusion matcher.\n\nBuilds of the ten SPEC CPU 2017 Integer benchmarks used the LP64D ABI\nand -mcpu=xt-c9501fdvt -O3 -flto -static.  The baseline is the parent\nof this patch.  Both builds used the default scheduling options.\n\nThe tables count static macro-fusion pairs in the final LTO sched2\ndumps for each benchmark's main executable, collected with\n-fsched-verbose=9 -fdump-rtl-sched2-all.  The load/store subset\nincludes both increasing and decreasing offset pairs.\n\nAll macro-fusion pairs\n\nCase            Baseline This patch   Change\n500.perlbench_r    31421      34370   +9.39%\n502.gcc_r         125528     135648   +8.06%\n505.mcf_r            227        254  +11.89%\n520.omnetpp_r      23942      25621   +7.01%\n523.xalancbmk_r    48627      50971   +4.82%\n525.x264_r          7515       8301  +10.46%\n531.deepsjeng_r      887        982  +10.71%\n541.leela_r         1346       1436   +6.69%\n548.exchange2_r     2233       2868  +28.44%\n557.xz_r            2069       2289  +10.63%\nSUM               243795     262740   +7.77%\n\nLoad/store pairs\n\nCase            Baseline This patch   Change\n500.perlbench_r    18803      21637  +15.07%\n502.gcc_r          89154      98676  +10.68%\n505.mcf_r            132        156  +18.18%\n520.omnetpp_r      17989      19628   +9.11%\n523.xalancbmk_r    38268      40639   +6.20%\n525.x264_r          4548       5247  +15.37%\n531.deepsjeng_r      385        464  +20.52%\n541.leela_r          899        990  +10.12%\n548.exchange2_r     1388       1985  +43.01%\n557.xz_r            1422       1631  +14.70%\nSUM               172988     191053  +10.44%\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_mem_direction): New function.\n\t(riscv_sched_fusion_priority): Likewise.\n\t* config/riscv/riscv-protos.h (riscv_sched_fusion_priority): Declare.\n\t* config/riscv/riscv.cc (TARGET_SCHED_FUSION_PRIORITY): Define.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/sched-fusion-priority.c: New test.\n\t* gcc.target/riscv/sched-fusion-priority-extended.c: Likewise.\n\t* gcc.target/riscv/sched-fusion-priority-off.c: Likewise.\n\t* gcc.target/riscv/sched-fusion-default.c: New test.\n\t* gcc.target/riscv/sched-fusion-option-restore.c: Likewise.\n\t* gcc.target/riscv/sched-fusion-unsupported-tune.c: Likewise.\n\nCo-Authored-By: Michiel Derhaeg <michiel@derhaeg.be>\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-20T23:09:04Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/23022fdcd5ca8439049cca24b8c7d91f8fec9362",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/sched-fusion-default.c",
+          "gcc/testsuite/gcc.target/riscv/sched-fusion-option-restore.c",
+          "gcc/testsuite/gcc.target/riscv/sched-fusion-priority-extended.c",
+          "gcc/testsuite/gcc.target/riscv/sched-fusion-priority-off.c",
+          "gcc/testsuite/gcc.target/riscv/sched-fusion-priority.c",
+          "gcc/testsuite/gcc.target/riscv/sched-fusion-unsupported-tune.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:compiler-option:-mcpu",
+          "keyword:compiler-option:option",
+          "keyword:compiler-option:options",
+          "keyword:hardware:cpu",
+          "keyword:hardware:tune",
+          "keyword:profile-abi:abi",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/sched-fusion-default.c",
+          "path:gcc/testsuite/gcc.target/riscv/sched-fusion-option-restore.c",
+          "path:gcc/testsuite/gcc.target/riscv/sched-fusion-priority-extended.c",
+          "path:gcc/testsuite/gcc.target/riscv/sched-fusion-priority-off.c",
+          "path:gcc/testsuite/gcc.target/riscv/sched-fusion-priority.c",
+          "path:gcc/testsuite/gcc.target/riscv/sched-fusion-unsupported-tune.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "cf958e57a623111053f108e6e8fcc5cd9eb12479",
+        "title": "RISC-V: Merge the two zvknhb implicit entries",
+        "body": "Commit 60667464054 added a second zvknhb entry to\nriscv_implicit_subsets.  Both were applied, since the table is scanned\nonce and every matching entry is used, but one entry is clearer.  No\nfunctional change.",
+        "author": "kito-cheng",
+        "timestamp": "2026-11-20T14:07:07Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/cf958e57a623111053f108e6e8fcc5cd9eb12479",
+        "files": [
+          "bfd/elfxx-riscv.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:added",
+          "keyword:isa-extension:zvknhb",
+          "path:bfd/elfxx-riscv.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "60667464054da05f9822adf75e99da0daf23fc78",
+        "title": "RISC-V: Add Zbc implies Zbkc and Zvknhb implies Zvknha",
+        "body": "The ISA manual now defines Zbkc as a subset of Zbc, and Zvknhb as a\nsuperset of Zvknha.\n\nhttps://github.com/riscv/riscv-isa-manual/pull/2739\nhttps://github.com/riscv/riscv-isa-manual/pull/2635",
+        "author": "kito-cheng",
+        "timestamp": "2026-11-20T13:39:56Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/60667464054da05f9822adf75e99da0daf23fc78",
+        "files": [
+          "bfd/elfxx-riscv.c",
+          "gas/testsuite/gas/riscv/imply.d",
+          "gas/testsuite/gas/riscv/imply.s"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:isa-extension:zvknha",
+          "keyword:isa-extension:zvknhb",
+          "path:bfd/elfxx-riscv.c",
+          "path:gas/testsuite/gas/riscv/imply.d",
+          "path:gas/testsuite/gas/riscv/imply.s",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "9caf79667b214062cc9c3f5c4a58c5ac8567b0ae",
+        "title": "RISC-V: Add Ziccid extension",
+        "body": "Ziccid adds no instructions or CSRs, so only the extension name and\nthe implied Ziccif are needed.  The spec has no version of its own, so\nuse 1.0.\n\nhttps://github.com/riscv/riscv-isa-manual/pull/2598",
+        "author": "monkchiang",
+        "timestamp": "2026-11-20T13:39:56Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/9caf79667b214062cc9c3f5c4a58c5ac8567b0ae",
+        "files": [
+          "bfd/elfxx-riscv.c",
+          "gas/testsuite/gas/riscv/attribute-ziccid.d",
+          "gas/testsuite/gas/riscv/march-help.l"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "functional:adds",
+          "keyword:isa-extension:extension",
+          "path:bfd/elfxx-riscv.c",
+          "path:gas/testsuite/gas/riscv/attribute-ziccid.d",
+          "path:gas/testsuite/gas/riscv/march-help.l",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "da9f1249e9157b33218518227dd51c70395cec24",
+        "title": "RISC-V: Add Sdext extension",
+        "body": "Add Sdext 1.0 from the RISC-V debug spec, with Zicsr implied as for\nSdtrig.  The debug CSRs and dret are already accepted without any\nextension, so they are left as they are.",
+        "author": "monkchiang",
+        "timestamp": "2026-11-20T13:39:56Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/da9f1249e9157b33218518227dd51c70395cec24",
+        "files": [
+          "bfd/elfxx-riscv.c",
+          "gas/testsuite/gas/riscv/imply.d",
+          "gas/testsuite/gas/riscv/imply.s",
+          "gas/testsuite/gas/riscv/march-help.l"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:isa-extension:extension",
+          "path:bfd/elfxx-riscv.c",
+          "path:gas/testsuite/gas/riscv/imply.d",
+          "path:gas/testsuite/gas/riscv/imply.s",
+          "path:gas/testsuite/gas/riscv/march-help.l",
+          "token:risc-v"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "a281e745eea86b87466febb2cb6b63548daa31c3",
+        "title": "RISC-V: Use zext.h for unsigned halfword extension with Zbkb",
+        "body": "Zbkb can zero-extend a halfword with pack on RV32 and packw on RV64\nwhen the second source is x0.  Use the existing zext.h pattern and\naccount for the single instruction when costing register extensions.\n\ngcc/ChangeLog:\n\n\t* config/riscv/bitmanip.md (*zero_extendhi<GPR:mode>2_bitmanip):\n\tEnable for Zbkb.\n\t* config/riscv/riscv.cc (riscv_extend_cost): Account for zext.h\n\twith Zbkb.\n\t* config/riscv/riscv.md (zero_extendhi<GPR:mode>2)\n\t(*zero_extendhi<GPR:mode>2): Use the bitmanip pattern with Zbkb.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/zbkb-zext-h.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-20T05:25:24Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/a281e745eea86b87466febb2cb6b63548daa31c3",
+        "files": [
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/config/riscv/riscv.md",
+          "gcc/testsuite/gcc.target/riscv/zbkb-zext-h.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:enable",
+          "functional:extend",
+          "keyword:isa-extension:extension",
+          "path:gcc/config/riscv/bitmanip.md",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/config/riscv/riscv.md",
+          "path:gcc/testsuite/gcc.target/riscv/zbkb-zext-h.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "b9d46c62015e8cb2e9b896a1d663cd85a0b4690b",
+        "title": "RISC-V: Use inverted logical instructions for constants with Zbkb",
+        "body": "Zbkb provides andn, orn and xnor.  Consider the complemented constant\nwhen synthesizing a logical operation and charge the same cost as for\nZbb.  A mask such as ~0xf000UL then needs only a lui and an andn.\n\ngcc/ChangeLog:\n\n\t* config/riscv/bitmanip.md: Enable the constant IOR/XOR splitter\n\tfor Zbkb.\n\t* config/riscv/riscv.cc (riscv_rtx_costs, synthesize_ior_xor,\n\tsynthesize_and): Handle inverted logical operations with Zbkb.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/zbkb-logic-imm.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-20T05:25:24Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/b9d46c62015e8cb2e9b896a1d663cd85a0b4690b",
+        "files": [
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/zbkb-logic-imm.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:enable",
+          "keyword:isa-extension:zbb",
+          "path:gcc/config/riscv/bitmanip.md",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/zbkb-logic-imm.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "3c40c25332c56cc0064a5a848d177ccd1ab44912",
+        "title": "RISC-V: Add the zihpm extension to the rva22u64 profile",
+        "body": "The comment already had it right. Just update the string.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-profiles.def (RISCV_PROFILE): Add the zihpm\n\textension to the rva22u64 profile.",
+        "author": "parras",
+        "timestamp": "2026-11-19T09:02:52Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/3c40c25332c56cc0064a5a848d177ccd1ab44912",
+        "files": [
+          "gcc/config/riscv/riscv-profiles.def"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "profile-abi",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:isa-extension:extension",
+          "keyword:profile-abi:profile",
+          "keyword:profile-abi:rva22u64",
+          "path:gcc/config/riscv/riscv-profiles.def",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V Profile 或 ABI相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "7d157b544f4ad3fd70fc79fad5e726df1ab03dbe",
+        "title": "RISC-V: Add support for the Shlcofideleg extension",
+        "body": "Add Shlcofideleg 1.0, which permits delegation of local counter-overflow\ninterrupts to VS-mode.  Record its dependency on H and cover extension\nrecognition and implication in the assembler testsuite.\n\nbfd/ChangeLog:\n\n\t* elfxx-riscv.c (riscv_implicit_subsets): Add Shlcofideleg.\n\t(riscv_supported_std_s_ext): Ditto.\n\ngas/ChangeLog:\n\n\t* NEWS: Mention Shlcofideleg.\n\t* testsuite/gas/riscv/imply.s: Test its implication of H.\n\t* testsuite/gas/riscv/imply.d: Ditto.\n\t* testsuite/gas/riscv/march-help.l: New extension.\n\nSigned-off-by: Jiawei <jiawei@iscas.ac.cn>",
+        "author": "pz9115",
+        "timestamp": "2026-11-19T08:03:55Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/7d157b544f4ad3fd70fc79fad5e726df1ab03dbe",
+        "files": [
+          "bfd/elfxx-riscv.c",
+          "gas/NEWS",
+          "gas/testsuite/gas/riscv/imply.d",
+          "gas/testsuite/gas/riscv/imply.s",
+          "gas/testsuite/gas/riscv/march-help.l"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "functional:support",
+          "keyword:isa-extension:extension",
+          "path:bfd/elfxx-riscv.c",
+          "path:gas/testsuite/gas/riscv/imply.d",
+          "path:gas/testsuite/gas/riscv/imply.s",
+          "path:gas/testsuite/gas/riscv/march-help.l",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "3eaabb026f6cec4f0ff5cde7a6ee21b007e1c316",
+        "title": "RISC-V: Add minimal support for Zvdota and Zvbdota extension family",
+        "body": "Register the integer, BF16 and FP8 dot-product extension families and\ntheir dependencies, following the Zvdota/Zvbdota 1.0 draft [1].\n\n[1] https://github.com/riscv/riscv-isa-manual/blob/zvbdot/src/zvdota.adoc\n\ngcc/ChangeLog:\n\n\t* common/config/riscv/riscv-common.cc\n\t(riscv_extra_ext_flag_table): Enable BF16 for dot-product extensions.\n\t* config/riscv/riscv-ext.def: Add Zvdota and Zvbdota extensions.\n\t* config/riscv/riscv-ext.opt: Regenerate.\n\t* doc/riscv-ext.texi: Regenerate.",
+        "author": "pz9115",
+        "timestamp": "2026-11-18T14:46:32Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/3eaabb026f6cec4f0ff5cde7a6ee21b007e1c316",
+        "files": [
+          "gcc/common/config/riscv/riscv-common.cc",
+          "gcc/config/riscv/riscv-ext.def",
+          "gcc/config/riscv/riscv-ext.opt",
+          "gcc/doc/riscv-ext.texi"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "functional:enable",
+          "functional:support",
+          "keyword:isa-extension:extension",
+          "keyword:isa-extension:zvbdot",
+          "keyword:isa-extension:zvbdota",
+          "keyword:isa-extension:zvdota",
+          "path:gcc/common/config/riscv/riscv-common.cc",
+          "path:gcc/config/riscv/riscv-ext.def",
+          "path:gcc/config/riscv/riscv-ext.opt",
+          "path:gcc/doc/riscv-ext.texi",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "5b9f963b31192a478638c276151604677b65b7c0",
+        "title": "RISC-V: Add RVV intrinsics for Zvdota",
+        "body": "Add the Zvdota integer, BF16 and FP8 intrinsics, including distinct\nFP8 vector types.  Select static instruction patterns for each source\ntype combination and preserve the generated type-index mappings.\n\ngcc/ChangeLog:\n\n\t* config/riscv/genrvv-type-indexer.cc (float8type): New helper.\n\t(emit_zvdota_type_indexes, emit_float8_type_index): New functions.\n\t(main): Emit accumulator and FP8 type indexes.\n\t* config/riscv/riscv-vector-builtins-bases.cc (zvdota_vs2_argno,\n\tzvdota_unsigned_vs2_p, zvdota_e5m2_vs2_p): New helpers.\n\t(vqwdota, vfwdota, vfqwdota): New expanders.\n\t(BASE): Register them.\n\t* config/riscv/riscv-vector-builtins-bases.h: Declare new bases.\n\t* config/riscv/riscv-vector-builtins-functions.def: Add intrinsics.\n\t* config/riscv/riscv-vector-builtins-shapes.cc (supports_vectype_p):\n\tAllow Zvdota BF16 types.\n\t(zvdota_def): New shape.\n\t(SHAPE): Register it.\n\t* config/riscv/riscv-vector-builtins-shapes.h: Declare it.\n\t* config/riscv/riscv-vector-builtins.cc: Add operand type tables.\n\t(DEF_RVV_TYPE_INDEX): Add accumulator and FP8 indexes.\n\t(get_builtin_partition): Handle Zvdota extensions.\n\t(register_builtin_types_on_null): Register FP8 scalar types.\n\t(mangle_fp8_type): New helper.\n\t(registered_function::overloaded_hash): Hash FP8 formats separately.\n\t* config/riscv/riscv-vector-builtins.def: Add FP8 and base types.\n\t* config/riscv/riscv-vector-builtins.h (required_ext,\n\trvv_builtin_partition): Add Zvdota extensions.\n\t(required_ext_to_isa_name, required_extensions_specified): Handle them.\n\t* config/riscv/riscv.cc (riscv_vector_element_bitsize): Handle FP8.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/base/zvdota-altfmt-chain.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-bf16-elen-fail.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-elen-dependency.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-fp8-mode-fail.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-fp8-overloaded-fixed.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-fp8-overloaded.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-i16-require-extension.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-intrinsic.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-lmul.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-no-rm-fail.c: New test.\n\t* gcc.target/riscv/rvv/base/zvdota-require-extension.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-18T14:46:32Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/5b9f963b31192a478638c276151604677b65b7c0",
+        "files": [
+          "gcc/config/riscv/genrvv-type-indexer.cc",
+          "gcc/config/riscv/riscv-vector-builtins-bases.cc",
+          "gcc/config/riscv/riscv-vector-builtins-bases.h",
+          "gcc/config/riscv/riscv-vector-builtins-functions.def",
+          "gcc/config/riscv/riscv-vector-builtins-shapes.cc",
+          "gcc/config/riscv/riscv-vector-builtins-shapes.h",
+          "gcc/config/riscv/riscv-vector-builtins.cc",
+          "gcc/config/riscv/riscv-vector-builtins.def",
+          "gcc/config/riscv/riscv-vector-builtins.h",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-altfmt-chain.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-bf16-elen-fail.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-elen-dependency.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-fp8-mode-fail.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-fp8-overloaded-fixed.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-fp8-overloaded.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-i16-require-extension.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-intrinsic.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-lmul.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-no-rm-fail.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-require-extension.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "functional:supports",
+          "keyword:isa-extension:extension",
+          "keyword:isa-extension:zvdota",
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/genrvv-type-indexer.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins-bases.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins-bases.h",
+          "path:gcc/config/riscv/riscv-vector-builtins-functions.def",
+          "path:gcc/config/riscv/riscv-vector-builtins-shapes.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins-shapes.h",
+          "path:gcc/config/riscv/riscv-vector-builtins.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins.def",
+          "path:gcc/config/riscv/riscv-vector-builtins.h",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-altfmt-chain.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-bf16-elen-fail.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-elen-dependency.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-fp8-mode-fail.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-fp8-overloaded-fixed.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-fp8-overloaded.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-i16-require-extension.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-intrinsic.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-lmul.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-no-rm-fail.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvdota-require-extension.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "6b58ef48245e22dcb1edfa75137ff0b426c9299b",
+        "title": "RISC-V: Add RVV intrinsics for Zvbdota",
+        "body": "Add the batched dot-product intrinsics with static source-format\nselection and accumulator VLEN requirements.  Limit ci by the physical\nVLEN when it is known exactly.  On scalable targets, check its encoding.\nReuse existing naming and expansion helpers, including explicit rounding\nmodes for vfbdota.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-vector-builtins-bases.cc (vqwbdota, vfwbdota,\n\tvfqwbdota, vfbdota): New expanders.\n\t(BASE): Register them.\n\t* config/riscv/riscv-vector-builtins-bases.h: Declare new bases.\n\t* config/riscv/riscv-vector-builtins-functions.def: Add intrinsics.\n\t* config/riscv/riscv-vector-builtins-shapes.cc (bdot_def): New template.\n\t(zvbdota_def, vfbdota_def, vfbdota_frm_def): New shapes.\n\t(SHAPE): Register Zvbdota shapes.\n\t* config/riscv/riscv-vector-builtins-shapes.h: Declare them.\n\t* config/riscv/riscv-vector-builtins.cc: Add operand type tables.\n\t(get_builtin_partition): Handle Zvbdota extensions.\n\t(get_zvbdota_i8_type_index, get_zvbdota_i16_type_index,\n\tget_zvbdota_f32_type_index, get_zvbdota_f32_group_type_index,\n\tget_zvbdota_bf16_type_index, get_zvbdota_fp8_type_index): New helpers.\n\t(rvv_arg_type_info::get_function_type_index): Handle batched operands.\n\t(function_checker::require_zvbdota_ci): Check ci bounds and alignment.\n\t(validate_instance_type_required_extensions): Check minimum VLEN.\n\t* config/riscv/riscv-vector-builtins.def: Add batched operand types.\n\t* config/riscv/riscv-vector-builtins.h (RVV_REQUIRE_MIN_VLEN_128,\n\tRVV_REQUIRE_MIN_VLEN_256, RVV_REQUIRE_MIN_VLEN_512): New flags.\n\t(required_ext, rvv_builtin_partition): Add Zvbdota extensions.\n\t(required_ext_to_isa_name, required_extensions_specified): Handle them.\n\t(function_checker): Declare require_zvbdota_ci.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/base/zvbdota-acc-lmul-vlen32-fail.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-acc-lmul-vlen64-fail.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-altfmt-chain.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-avlprop.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-ci-fixed-max.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-ci-invalid.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-ci-scalable.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-ci-vlen128-invalid.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-ci-vlen512-invalid.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-ci-vlen512.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-intrinsic.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-no-overlap.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-no-rm-fail.c: New test.\n\t* gcc.target/riscv/rvv/base/zvbdota-require-extension.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-18T14:46:32Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/6b58ef48245e22dcb1edfa75137ff0b426c9299b",
+        "files": [
+          "gcc/config/riscv/riscv-vector-builtins-bases.cc",
+          "gcc/config/riscv/riscv-vector-builtins-bases.h",
+          "gcc/config/riscv/riscv-vector-builtins-functions.def",
+          "gcc/config/riscv/riscv-vector-builtins-shapes.cc",
+          "gcc/config/riscv/riscv-vector-builtins-shapes.h",
+          "gcc/config/riscv/riscv-vector-builtins.cc",
+          "gcc/config/riscv/riscv-vector-builtins.def",
+          "gcc/config/riscv/riscv-vector-builtins.h",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-acc-lmul-vlen32-fail.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-acc-lmul-vlen64-fail.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-altfmt-chain.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-avlprop.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-fixed-max.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-invalid.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-scalable.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-vlen128-invalid.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-vlen512-invalid.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-vlen512.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-intrinsic.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-no-overlap.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-no-rm-fail.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-require-extension.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:isa-extension:extension",
+          "keyword:isa-extension:zvbdota",
+          "keyword:vector-crypto-hypervisor:vector",
+          "keyword:vector-crypto-hypervisor:vlen",
+          "path:gcc/config/riscv/riscv-vector-builtins-bases.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins-bases.h",
+          "path:gcc/config/riscv/riscv-vector-builtins-functions.def",
+          "path:gcc/config/riscv/riscv-vector-builtins-shapes.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins-shapes.h",
+          "path:gcc/config/riscv/riscv-vector-builtins.cc",
+          "path:gcc/config/riscv/riscv-vector-builtins.def",
+          "path:gcc/config/riscv/riscv-vector-builtins.h",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-acc-lmul-vlen32-fail.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-acc-lmul-vlen64-fail.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-altfmt-chain.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-avlprop.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-fixed-max.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-invalid.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-scalable.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-vlen128-invalid.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-vlen512-invalid.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-ci-vlen512.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-intrinsic.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-no-overlap.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-no-rm-fail.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/zvbdota-require-extension.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "7e81d9c9f2f5cd7e75f333370939f0cdd1e7ee77",
+        "title": "RISC-V: Add machine patterns for Zvdota and Zvbdota instructions",
+        "body": "Add reduction-style dot-product patterns with static altfmt requirements\nand earlyclobber constraints.  Keep integer extension guards in iterators.\n\nUse dot-product types for shared VL/policy attributes and scheduling.\nExclude these types from AVL propagation because VL counts reduction\nterms rather than accumulator elements.\n\ngcc/ChangeLog:\n\n\t* config/riscv/generic-vector-ooo.md (vec_imul, vec_fmul): Handle\n\tdot-product types.\n\t* config/riscv/andes-23-series.md (andes_23_unknown): Likewise.\n\t* config/riscv/andes-25-series.md (andes_25_vector_unknown): Likewise.\n\t* config/riscv/andes-45-series.md (andes_45_vector_unknown): Likewise.\n\t* config/riscv/arcv-rhx100.md (arcv_rhx100_unknown): Likewise.\n\t* config/riscv/arcv-rmx100.md (arcv_rmx100_unknown): Likewise.\n\t* config/riscv/mips-i8500.md (mips_i8500_unknown): Likewise.\n\t* config/riscv/mips-p8700.md (mips_p8700_unknown): Likewise.\n\t* config/riscv/sifive-7.md (sifive_7_vec_unknown): Likewise.\n\t* config/riscv/sifive-p400.md (sifive_p400_unknown): Likewise.\n\t* config/riscv/sifive-p600.md (sifive_p600_unknown): Likewise.\n\t* config/riscv/spacemit-x60.md (spacemit_x60_dummy): Likewise.\n\t* config/riscv/tt-ascalon-d8.md (tt_ascalon_d8_vec_unknown): Likewise.\n\t* config/riscv/xiangshan.md (xiangshan_alu_unknown): Likewise.\n\t* config/riscv/xt-c908.md (xt_c908_dummy): Likewise.\n\t* config/riscv/predicates.md (zvbdota_ci_operand): New predicate.\n\t* config/riscv/riscv-avlprop.cc (avl_can_be_propagated_p): Exclude\n\tdot-product types.\n\t* config/riscv/riscv-protos.h (altfmt_type): Extend comment.\n\t* config/riscv/riscv.md (type, fp_vector_disabled): Add dot-product\n\ttypes.  Include vector-dot.md.\n\t* config/riscv/vector.md (has_vtype_op, has_vl_op, ratio,\n\tmerge_op_idx, mode_idx, vl_op_idx, ta, ma, avl_type_idx): Handle\n\tdot-product types.\n\t* config/riscv/vector-dot.md: New file.\n\t* config/riscv/vector-iterators.md: Add dot-product UNSPECs,\n\tmode mappings and extension-specific iterators.\n\t(V_EXT_LMUL1): Add BF16 modes.",
+        "author": "pz9115",
+        "timestamp": "2026-11-18T14:46:32Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/7e81d9c9f2f5cd7e75f333370939f0cdd1e7ee77",
+        "files": [
+          "gcc/config/riscv/andes-23-series.md",
+          "gcc/config/riscv/andes-25-series.md",
+          "gcc/config/riscv/andes-45-series.md",
+          "gcc/config/riscv/arcv-rhx100.md",
+          "gcc/config/riscv/arcv-rmx100.md",
+          "gcc/config/riscv/generic-vector-ooo.md",
+          "gcc/config/riscv/mips-i8500.md",
+          "gcc/config/riscv/mips-p8700.md",
+          "gcc/config/riscv/predicates.md",
+          "gcc/config/riscv/riscv-avlprop.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/config/riscv/riscv.md",
+          "gcc/config/riscv/sifive-7.md",
+          "gcc/config/riscv/sifive-p400.md",
+          "gcc/config/riscv/sifive-p600.md",
+          "gcc/config/riscv/spacemit-x60.md",
+          "gcc/config/riscv/tt-ascalon-d8.md",
+          "gcc/config/riscv/vector-dot.md",
+          "gcc/config/riscv/vector-iterators.md",
+          "gcc/config/riscv/vector.md",
+          "gcc/config/riscv/xiangshan.md",
+          "gcc/config/riscv/xt-c908.md"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "functional:extend",
+          "keyword:hardware:spacemit",
+          "keyword:isa-extension:extension",
+          "keyword:isa-extension:zvbdota",
+          "keyword:isa-extension:zvdota",
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/andes-23-series.md",
+          "path:gcc/config/riscv/andes-25-series.md",
+          "path:gcc/config/riscv/andes-45-series.md",
+          "path:gcc/config/riscv/arcv-rhx100.md",
+          "path:gcc/config/riscv/arcv-rmx100.md",
+          "path:gcc/config/riscv/generic-vector-ooo.md",
+          "path:gcc/config/riscv/mips-i8500.md",
+          "path:gcc/config/riscv/mips-p8700.md",
+          "path:gcc/config/riscv/predicates.md",
+          "path:gcc/config/riscv/riscv-avlprop.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/config/riscv/riscv.md",
+          "path:gcc/config/riscv/sifive-7.md",
+          "path:gcc/config/riscv/sifive-p400.md",
+          "path:gcc/config/riscv/sifive-p600.md",
+          "path:gcc/config/riscv/spacemit-x60.md",
+          "path:gcc/config/riscv/tt-ascalon-d8.md",
+          "path:gcc/config/riscv/vector-dot.md",
+          "path:gcc/config/riscv/vector-iterators.md",
+          "path:gcc/config/riscv/vector.md",
+          "path:gcc/config/riscv/xiangshan.md",
+          "path:gcc/config/riscv/xt-c908.md",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "44f1ea3752118d32c5ea7e88ce33347bf6f63e41",
+        "title": "RISC-V: Enable macro-fusion pairs for xt-c9501fdvt",
+        "body": "Enable the macro-fusion operations supported by xt-c9501fdvt, including\nascending and descending integer load/store pairs.  Floating-point\nload/store pairs remain disabled for this tune.\n\nUse nonadjacent stores in the autoprefetcher test so that pair fusion\ndoes not constrain the ascending order it checks.  Use non-PIC addressing\nfor the AUIPC/ADDI test.\n\nExercise the enabled matchers with RV32 Zilsd overlap and independent\ncases for load pairs, ADD_ST, PREINDEX_ST and POSTINDEX_ST.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.cc (xt_c9501_tune_info): Enable supported\n\tfusion pairs.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/autopref-xt-c9501fdvt.c: Use nonadjacent stores\n\tand update the expected offsets.\n\t* gcc.target/riscv/fusion-add-addi-andi.c: Remove the fusion xfail.\n\t* gcc.target/riscv/fusion-add-ldst.c: Likewise.\n\t* gcc.target/riscv/fusion-add-st.c: Likewise.\n\t* gcc.target/riscv/fusion-addw-adduw-ldst.c: Likewise.\n\t* gcc.target/riscv/fusion-addw-adduw-st.c: Likewise.\n\t* gcc.target/riscv/fusion-andi-add-addi.c: Likewise.\n\t* gcc.target/riscv/fusion-andi-addiw-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-andi-adduw-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-c950-lui-auipc.c: New test.\n\t* gcc.target/riscv/fusion-ldindexed.c: Use xt-c9501fdvt and remove\n\tthe fusion xfail.\n\t* gcc.target/riscv/fusion-ldst-pair-dec.c: Remove the fusion xfail.\n\t* gcc.target/riscv/fusion-ldst-pair-inc.c: Likewise.\n\t* gcc.target/riscv/fusion-load-dest-equal-rtl-add-ldst.c: Likewise.\n\t* gcc.target/riscv/fusion-load-dest-equal-rtl-postindex.c: Likewise.\n\t* gcc.target/riscv/fusion-logic-logic-zbkb.c: Likewise.\n\t* gcc.target/riscv/fusion-logic-logic.c: Likewise.\n\t* gcc.target/riscv/fusion-memory-rtl-rv32-zilsd.c: New test.\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair.c: Remove the\n\tfusion xfail.\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-postindex.c: Likewise.\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-preindex-st.c: Likewise.\n\t* gcc.target/riscv/fusion-mv-li-andi-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-pair-subreg-prera-positive.c: Likewise.\n\t* gcc.target/riscv/fusion-postindex-ldst.c: Likewise.\n\t* gcc.target/riscv/fusion-postindex-st.c: Likewise.\n\t* gcc.target/riscv/fusion-preindex-load-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-preindex-load.c: Likewise.\n\t* gcc.target/riscv/fusion-preindex-st.c: Likewise.\n\t* gcc.target/riscv/fusion-slli-srli.c: Likewise.\n\t* gcc.target/riscv/fusion-special-positive-rtl-add-andi.c: Likewise.\n\t* gcc.target/riscv/fusion-special-positive-rtl-andi-add.c: Likewise.\n\t* gcc.target/riscv/fusion-special-positive-rtl-logic-logic.c: Likewise.\n\t* gcc.target/riscv/fusion-srli-add.c: Likewise.\n\t* gcc.target/riscv/fusion-srli-add-zero-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-sub-seqz-snez.c: Likewise.\n\t* gcc.target/riscv/fusion-word-positive-rtl-slli-srli.c: Likewise.\n\t* gcc.target/riscv/fusion-word-positive-rtl-srli-add.c: Likewise.\n\t* gcc.target/riscv/fusion-zilsd-no-overlap.c: New test.\n\t* gcc.target/riscv/fusion-zilsd-overlap.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:46Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/44f1ea3752118d32c5ea7e88ce33347bf6f63e41",
+        "files": [
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/autopref-xt-c9501fdvt.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-add-addi-andi.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-add-ldst.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-add-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-ldst.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-andi-add-addi.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-andi-addiw-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-andi-adduw-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-c950-lui-auipc.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-ldindexed.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-dec.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-inc.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-add-ldst.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-postindex.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-logic-logic-zbkb.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-logic-logic.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-rv32-zilsd.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-postindex.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-preindex-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-mv-li-andi-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-pair-subreg-prera-positive.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-postindex-ldst.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-postindex-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-preindex-load-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-preindex-load.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-preindex-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-slli-srli.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-add-andi.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-andi-add.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-logic-logic.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-srli-add-zero-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-srli-add.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-sub-seqz-snez.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-slli-srli.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-srli-add.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-zilsd-no-overlap.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-zilsd-overlap.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "functional:enable",
+          "functional:enabled",
+          "keyword:hardware:tune",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/autopref-xt-c9501fdvt.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-add-addi-andi.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-add-ldst.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-add-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-ldst.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-andi-add-addi.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-andi-addiw-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-andi-adduw-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-c950-lui-auipc.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-ldindexed.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-dec.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-inc.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-add-ldst.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-postindex.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-logic-logic-zbkb.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-logic-logic.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-rv32-zilsd.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-postindex.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-preindex-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-mv-li-andi-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-pair-subreg-prera-positive.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-postindex-ldst.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-postindex-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-preindex-load-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-preindex-load.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-preindex-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-slli-srli.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-add-andi.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-andi-add.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-logic-logic.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-srli-add-zero-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-srli-add.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-sub-seqz-snez.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-slli-srli.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-srli-add.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-zilsd-no-overlap.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-zilsd-overlap.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "a56a19ee20b6b674952362a5ba261812b78b95e5",
+        "title": "RISC-V: Add descending floating-point load/store pair fusion",
+        "body": "Add the descending-address counterpart of the future-facing\nfloating-point load/store pair capability.  Reuse the common pair\nmatcher.\n\nUse RTL input and verify the descending order for loads and stores\nat both widths on entry to sched2.  The fusion result is XFAIL\nwhile the selected tune disables this capability.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fusion_mem_rules): Add\n\tRISCV_FUSE_FLDFST_PAIR_DEC.\n\t(riscv_fuse_fldfst_pair_dec): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_FLDFST_PAIR_DEC.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_FLDFST_PAIR_DEC.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-fldfst-pair-dec.c: New test.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:41Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/a56a19ee20b6b674952362a5ba261812b78b95e5",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-fldfst-pair-dec.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:tune",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-fldfst-pair-dec.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "8904680968822dd9416ec4878cd1320d04d43baf",
+        "title": "RISC-V: Add descending integer load/store pair fusion",
+        "body": "Recognize the descending-address counterpart of the integer\nload/store pair fusion.  Reuse the common pair matcher and select the\nreversed one-access-size offset relationship.\nUse RTL tests to supply descending pairs directly to sched2.\n\nLeave the fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fusion_mem_rules): Add\n\tRISCV_FUSE_LDST_PAIR_DEC.\n\t(riscv_fuse_ldst_pair_dec): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_LDST_PAIR_DEC.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_LDST_PAIR_DEC.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-ldst-pair-dec.c: New test.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:32Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/8904680968822dd9416ec4878cd1320d04d43baf",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-dec.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-dec.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "abe009e4a16c0f099f6641892552267b7da0a920",
+        "title": "RISC-V: Add ascending integer load/store pair fusion",
+        "body": "Recognize adjacent 4-byte or 8-byte integer loads or stores whose\naddresses share a base and increase by one access size.  Add a rule\nto the shared memory-pair table, requiring access-size-aligned\noffsets, disjoint load results and preservation of the common base\nafter the first load.  The shared matcher checks full register\nranges, including RV32 Zilsd loads.  Test same and different\nsubregister bases before allocation on RV32.\n\nLeave the new fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fusion_mem_rules): Add\n\tRISCV_FUSE_LDST_PAIR_INC.\n\t(riscv_fuse_ldst_pair_inc): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_LDST_PAIR_INC.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_LDST_PAIR_INC.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-ldst-pair-inc.c: New test.\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair.c: Likewise.\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair-unaligned.c:\n\tLikewise.\n\t* gcc.target/riscv/fusion-pair-subreg-prera-negative.c: Likewise.\n\t* gcc.target/riscv/fusion-pair-subreg-prera-positive.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:28Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/abe009e4a16c0f099f6641892552267b7da0a920",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-inc.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair-unaligned.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-pair-subreg-prera-negative.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-pair-subreg-prera-positive.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-ldst-pair-inc.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair-unaligned.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-ldst-pair.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-pair-subreg-prera-negative.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-pair-subreg-prera-positive.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "ff9bc39fae1906702afb6257312fcea20a347456",
+        "title": "RISC-V: Add POSTINDEX_ST macro-fusion recognition",
+        "body": "Recognize a scalar integer or floating-point store followed by a\nnon-word ADDI-type in-place update of its base register.  Reuse the\nindexed-memory helper and store-source constraint shared with\nPREINDEX_ST.\n\nLeave the fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_postindex_st): New\n\tfunction.\n\t(riscv_fusion_table): Add RISCV_FUSE_POSTINDEX_ST.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_POSTINDEX_ST.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-postindex.c: New test.\n\t* gcc.target/riscv/fusion-postindex-st.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:23Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/ff9bc39fae1906702afb6257312fcea20a347456",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-postindex.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-postindex-st.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-postindex.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-postindex-st.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "3caa9ba317c14a6cc5c8567528f90fac8688b982",
+        "title": "RISC-V: Add POSTINDEX_LD macro-fusion recognition",
+        "body": "Recognize a scalar integer or floating-point load followed by a\nnon-word ADDI-type in-place update of its base register.  Reuse the\nindexed-memory helper shared with the pre-index rules and accept either\nload-destination relationship, including an update of the loaded value.\n\nLeave the fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_postindex_ld): New\n\tfunction.\n\t(riscv_fusion_table): Add RISCV_FUSE_POSTINDEX_LD.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_POSTINDEX_LD.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-load-dest-equal-rtl-postindex.c: New test.\n\t* gcc.target/riscv/fusion-postindex-ldst.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:19Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/3caa9ba317c14a6cc5c8567528f90fac8688b982",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-postindex.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-postindex-ldst.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-postindex.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-postindex-ldst.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "6e66ec4db2db668e5e5bc00bbb634ac5d9d78b6e",
+        "title": "RISC-V: Add PREINDEX_ST macro-fusion recognition",
+        "body": "Recognize a non-word ADDI-type in-place address update followed by a\nscalar integer or floating-point store.  Reuse the indexed-memory helper\nshared with LDPREINCREMENT, including its store-source constraint.\n\nLeave the fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_preindex_st): New\n\tfunction.\n\t(riscv_fusion_table): Add RISCV_FUSE_PREINDEX_ST.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_PREINDEX_ST.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-memory-rtl-shapes-preindex-st.c: New test.\n\t* gcc.target/riscv/fusion-preindex-st.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:14Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/6e66ec4db2db668e5e5bc00bbb634ac5d9d78b6e",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-preindex-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-preindex-st.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-memory-rtl-shapes-preindex-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-preindex-st.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "44b0b38f5cf848d73a461cb16029ba71bd44276f",
+        "title": "RISC-V: Add SRLI_ADD macro-fusion recognition",
+        "body": "Recognize SRLI/SRLIW followed by a matching-width ADD-type operation\nwhen the effective right shift amount is in the range 0 to 3 and the\nrequired producer-consumer dependency holds.  Reuse the common shift\nclassifier and the existing ADD classifier's wordness output.  SH1ADD,\nSH2ADD and SH3ADD instead correspond to left shifts by 1, 2 and 3 followed\nby ADD.\n\nLeave the fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_srli_add): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_SRLI_ADD.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_SRLI_ADD.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-srli-add.c: New test.\n\t* gcc.target/riscv/fusion-srli-add-zero-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-word-positive-rtl-srli-add.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:04Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/44b0b38f5cf848d73a461cb16029ba71bd44276f",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-srli-add-zero-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-srli-add.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-srli-add.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-srli-add-zero-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-srli-add.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-srli-add.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "049d6912b8e31780a52501468825da0c1368c727",
+        "title": "RISC-V: Add SLLI_SRLI macro-fusion recognition",
+        "body": "Recognize matching-width SLLI/SLLIW followed by SRLI/SRLIW with the\nrequired register dependency.  Recompose BFEXT and the new fusion from\na shared shift-pair matcher.\n\nLeave the new fusion disabled by default and XFAIL its positive dump\nchecks until a CPU enables it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_set_is_srai_p): New function.\n\t(riscv_set_is_shift_type_p): Likewise.\n\t(riscv_fuse_shift_pair_p): Likewise.\n\t(riscv_fuse_bfext): Use riscv_fuse_shift_pair_p.\n\t(riscv_fuse_slli_srli): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_SLLI_SRLI.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_SLLI_SRLI.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-slli-srli.c: New test.\n\t* gcc.target/riscv/fusion-word-positive-rtl-slli-srli.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:00Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/049d6912b8e31780a52501468825da0c1368c727",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-slli-srli.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-slli-srli.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-slli-srli.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-word-positive-rtl-slli-srli.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "1f2794c98059b452a7d5947e7a5e6e587eefde53",
+        "title": "RISC-V: Refine macro-fusion helper predicates",
+        "body": "Factor common RTL parsing out of the existing macro-fusion\nrecognizers.  Preserve aggressive destination overmatching before\nregister allocation while checking real producer-consumer dependencies\nin both scheduling passes.  Distinguish subregister bit positions when\ncomparing pseudo sources and address bases.\n\nUse parameterized arithmetic and memory classifiers so later fusion\nrecognizers can share structural matching without duplicating\nmicroarchitecture-specific constraints.\n\nKeep memory parsing separate from hardware pair rules.  Record the\nregister operand and memory mode once, and describe access classes\nwith bitmasks.  Use a shared rule table and parsed-access pair check\nfor ALIGNED_STD, including offset alignment and register hazards.\nLater pair recognizers can add rules without replacing these\nhelpers; candidate selection can reuse the same classification\nbefore address rewriting and validate the final execution order.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc: Include insn-attr.h.\n\t(riscv_fuse_sets_p): New function.\n\t(riscv_set_extract_word_binary_p): Likewise.\n\t(riscv_regno): New function.  Prefer pseudo identities while\n\tpseudos may still be created.\n\t(riscv_fuse_same_reg_p): New function.  Compare subregister bit\n\tpositions for pseudos.\n\t(riscv_fuse_same_dest_p): Rename from\n\triscv_fusion_same_dest_p and handle hard-register SUBREGs.  Preserve\n\tpreallocation destination overmatching and optionally check the\n\tfirst-source dependency.\n\t(riscv_set_is_addiw_p): New function.\n\t(riscv_insn_is_mv_li_p): Likewise.\n\t(riscv_insn_is_addi_type_p): New function.  Clear SRC0 for LI.\n\t(riscv_set_is_shift_p): Likewise.\n\t(riscv_set_is_slli_p): Likewise.\n\t(riscv_set_is_srli_p): Likewise.\n\t(enum sched_fusion_type): New bitmask enum.\n\t(riscv_fusion_mem_info): New struct.  Retain the register operand\n\tand memory mode for shared pair checks.\n\t(riscv_fuse_extract_address): New function.\n\t(riscv_fuse_mem_p): New function.  Accept mode-specific zero stores\n\tand classify soft-float memory moves by move_type.  Use unsigned\n\tmemory-width comparisons.\n\t(riscv_fusion_direction): New enum.\n\t(riscv_fusion_mem_rule): New struct.\n\t(riscv_fusion_mem_rules): New table for memory-pair constraints.\n\t(riscv_fuse_mem_candidate_p): New function.\n\t(riscv_fuse_mem_pair_p): New functions for parsed accesses and\n\tinstruction pairs.  Check offsets and register ranges.\n\t(riscv_fuse_zext_common): Require RV64 and use the common\n\thelpers.\n\t(riscv_fuse_zextw): Update accordingly.\n\t(riscv_fuse_zextws): Likewise.\n\t(riscv_fuse_zexth): Likewise.\n\t(riscv_fuse_ldindexed): Use the renamed same-destination predicate.\n\t(riscv_fuse_expanded_ld): Use the common helpers.\n\t(riscv_fuse_ldpreincrement): Use the renamed same-destination\n\tpredicate and check the update dependency.\n\t(riscv_fuse_lui_addi): Reuse the ADDI matcher, check the source\n\tdependency, and reject zero-valued LUI patterns.\n\t(riscv_fuse_auipc_addi): Reuse the ADDI matcher and check the source\n\tdependency.\n\t(riscv_fuse_lui_ld): Use the common helpers.\n\t(riscv_fuse_auipc_ld): Likewise.  Check the address dependency.\n\t(riscv_fuse_aligned_std): Use the shared memory-pair rule.\n\t(riscv_fuse_bfext): Use the renamed same-destination predicate.\n\t(riscv_fuse_b_alui): Use the common arithmetic helpers.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-lui-addi-prera-rtl.c: New test.\n\t* gcc.target/riscv/fusion-lui-addi-source-mismatch-postra-rtl.c:\n\tLikewise.\n\t* gcc.target/riscv/fusion-lui-addi-source-mismatch-rtl.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:30Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/1f2794c98059b452a7d5947e7a5e6e587eefde53",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/testsuite/gcc.target/riscv/fusion-lui-addi-prera-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-lui-addi-source-mismatch-postra-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-lui-addi-source-mismatch-rtl.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:hardware:microarchitecture",
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-lui-addi-prera-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-lui-addi-source-mismatch-postra-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-lui-addi-source-mismatch-rtl.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "ef1af9e6a6cc75c29a575295e685d44fe2a16f60",
+        "title": "RISC-V: Combine Zba shift-add with word rotations",
+        "body": "Form shifts by one to three bits and the following addition at XLEN\nwidth before a word rotation. The low word is unchanged.\n\nThe targeted riscv.exp test passes on RV64. C selftests and RV32/RV64\nQEMU checks passed, including arbitrary high input bits and count bounds.\n\nAt -O2 with RV64 Zba+Zbb, the left- and right-rotation microbenchmarks\nretire 9.99% fewer instructions in gem5 and about 10.00% fewer on K1.\nWith 64-byte-aligned buffers, Minor/O3 cycles are unchanged; K1 cycles\ndecrease by 19.78-19.79%. The original 8-byte-aligned layout increased\ngem5 O3 cycles by 98.64% through an LSQ address-aliasing effect, which\nwas removed by 64-byte alignment.\n\ngcc/ChangeLog:\n\n\t* config/riscv/bitmanip.md: Add a split for shift-add followed by\n\tword rotations.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/zba-shNadd-13.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-17T16:59:57Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/ef1af9e6a6cc75c29a575295e685d44fe2a16f60",
+        "files": [
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/testsuite/gcc.target/riscv/zba-shNadd-13.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "high",
+        "matched_rules": [
+          "functional:add",
+          "keyword:isa-extension:zba",
+          "keyword:isa-extension:zbb",
+          "path:gcc/config/riscv/bitmanip.md",
+          "path:gcc/testsuite/gcc.target/riscv/zba-shNadd-13.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "sailfishos-mirror/glibc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "744c8db1f865f450699f293eb9d700ff22671297",
+        "title": "linux: remove time64 redirects for __TIMESIZE=64 architectures",
+        "body": "The arc, loongarch32, or1k and riscv32 redirect the time32 syscall macros\n(__NR_futex etc) to the time64 versions.  All four require Linux 5.1 or\nlater, so __ASSUME_TIME64_SYSCALLS is always set and the generic code\nnow uses the time64 names explicitly.  Remove the redirects.\n\nAlso remove the '#ifdef __NR_futex' guards from the PI mutex code, which\nwould otherwise silently compile out PI support on these architectures.\nEvery Linux ABI provides either futex or futex_time64.\n\nSigned-off-by: Arnd Bergmann <arnd@arndb.de>",
+        "author": "arndb",
+        "timestamp": "2026-11-16T17:12:32Z",
+        "url": "https://github.com/sailfishos-mirror/glibc/commit/744c8db1f865f450699f293eb9d700ff22671297",
+        "files": [
+          "nptl/pthread_mutex_lock.c",
+          "nptl/pthread_mutex_timedlock.c",
+          "nptl/pthread_mutex_trylock.c",
+          "nptl/pthread_mutex_unlock.c",
+          "sysdeps/unix/sysv/linux/arc/sysdep.h",
+          "sysdeps/unix/sysv/linux/loongarch/sysdep.h",
+          "sysdeps/unix/sysv/linux/or1k/sysdep.h",
+          "sysdeps/unix/sysv/linux/riscv/sysdep.h"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "profile-abi",
+        "importance": "high",
+        "matched_rules": [
+          "functional:support",
+          "keyword:profile-abi:abi",
+          "path:sysdeps/unix/sysv/linux/riscv/sysdep.h"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V Profile 或 ABI相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为高；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "7565093dd76ecbbb9b5e664db38f01680b72ac1a",
+        "title": "[PR rtl-optimization/128910] Fix incorrect equivalence between SUBREGS with different promotion state",
+        "body": "Wow, this one was fun.  I fully expected this to be a RISC-V target problem,\nbut in the end it's generic and very old.  It's just been latent for decades!\n\nThe core problem is exp_equiv_p (used by CSE and GCSE) returns true for SUBREG\nexpressions with different promotion states.\n\nA RISC-V backend change in this cycle stopped pretending we always had zero\nextension insns during expansion.  Instead the port now emits the shift pair\nwhen the appropriate extensions are not available.\n\nThat caused the testcase from the PR to use expanded shift pairs for zero\nextension.  We had an underlying SUBREG object in those newly exposed shifts.\nIn one context that SUBREG object had promoted state and in another context it\ndid not.  GCSE (incorrectly) determined the SUBREGs were equivalent and created\nthe dominating definition allowing the two instances to be removed.  The\nrepresentative instance GCSE inserted had the promotion state markers, but was\ninserted into a point where the promoted state did not hold.  combine then came\nalong saw we had a shift pair implementing zero extension on a value that was\nmarked as already extended, so combine removed the zero extension.  Boom,\nincorrect code.\n\nBootstrapped and regression tested on x86 and aarch64.  Also tested on\nriscv32-elf and riscv64-elf.  Pushing to the trunk.\n\nAssisted-By: Claude for dumpfile analysis\n\n\tPR rtl-optimization/128910\ngcc/\n\t* cse.cc (exp_equiv_p): Return false for SUBREGs that have different\n\tpromotion states.\n\ngcc/testsuite\n\t* gcc.dg/torture/pr128910.c: New test.",
+        "author": "JeffreyALaw",
+        "timestamp": "2026-11-21T14:09:43Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/7565093dd76ecbbb9b5e664db38f01680b72ac1a",
+        "files": [
+          "gcc/cse.cc",
+          "gcc/testsuite/gcc.dg/torture/pr128910.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "keyword:isa-extension:extension",
+          "token:risc-v"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "ae764adb0ce2ff560542b507799fa28e818f191d",
+        "title": "RISC-V: Fix the memcpy threshold check for runtime lengths",
+        "body": "The vector copy expander tests the memmove threshold for runtime\nlengths.  Select the threshold for the actual operation so setting\none does not affect the other.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-string.cc\n\t(expand_block_move): Select the threshold for the operation.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/base/cpymem-size-threshold.c: New test.\n\t* gcc.target/riscv/rvv/base/cpymem-size-threshold-move.c: New test.",
+        "author": "majin2020",
+        "timestamp": "2026-11-21T08:01:40Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/ae764adb0ce2ff560542b507799fa28e818f191d",
+        "files": [
+          "gcc/config/riscv/riscv-string.cc",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/cpymem-size-threshold-move.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/cpymem-size-threshold.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/riscv-string.cc",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/cpymem-size-threshold-move.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/cpymem-size-threshold.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "f97104c61a6cf4770f4d397f91a6e78426720e28",
+        "title": "[PATCH v2] middle-end: Fix CRC computation for 24-iteration loops [PR127984]",
+        "body": "For 24-iteration CRC loops, the CRC pass builds a 24-bit data type whose\nmode is SImode. The table based expanders derived the data size from the\nmode, so it processed 4 bytes instead of 3 and computed wrong result.\n\nModified the last argument of crc table expanders to take data_bit_size\ninstead of mode and passed the TYPE_PRECISION of data argument which is\nalready built using build_nonstandard_integer_type correctly.\n\n\tPR middle-end/127984\n\ngcc/ChangeLog:\n\n\t* builtins.cc (expand_builtin_crc_table_based): Update call to\n\tpass bit size instead of mode.\n\t* config/aarch64/aarch64.md (crc_rev<ALLI:mode><ALLX:mode>4): Likewise.\n\t* config/i386/i386.md (crc_rev<SWI1248x:mode><SWI248x:mode>4): Likewise.\n\t* config/loongarch/loongarch.md (crc_rev<mode>si4): Likewise.\n\t* config/riscv/bitmanip.md (crc_rev<ANY1:mode><ANYI:mode>4): Likewise.\n\t* expr.cc (calculate_table_based_CRC): Modified API to take\n\tbit size instead of mode.\n\t(calculate_table_based_reversed_CRC): Likewise.\n\t(expand_crc_table_based): Likewise.\n\t(expand_reversed_crc_table_based): Likewise.\n\t* expr.h (expand_crc_table_based): Update function declaration.\n\t(expand_reversed_crc_table_based): Likewise.\n\t* internal-fn.cc (expand_crc_optab_fn): Update call to pass bit\n\tsize instead of mode.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.dg/pr127984.c: New test.\n\nSigned-off-by: Shreesh Adiga <16567adigashreesh@gmail.com>",
+        "author": "tantei3",
+        "timestamp": "2026-11-20T23:56:37Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/f97104c61a6cf4770f4d397f91a6e78426720e28",
+        "files": [
+          "gcc/builtins.cc",
+          "gcc/config/aarch64/aarch64.md",
+          "gcc/config/i386/i386.md",
+          "gcc/config/loongarch/loongarch.md",
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/expr.cc",
+          "gcc/expr.h",
+          "gcc/internal-fn.cc",
+          "gcc/testsuite/gcc.dg/pr127984.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "path:gcc/config/riscv/bitmanip.md",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "25c68e98dbafddb029d9d4e1d68c4f76e85ac2bc",
+        "title": "[PATCH] RISC-V: Honor the memset threshold in all expansion paths",
+        "body": "Prevent cache-block clearing and by-pieces expansion from bypassing\nan explicit memset inline threshold.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-string.cc (riscv_expand_block_clear): Check the\n\tmemset threshold.\n\t* config/riscv/riscv.cc (riscv_use_by_pieces_infrastructure_p): Honor\n\tthe memset threshold before considering by-pieces expansion.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/setmem-cbo-threshold.c: New test.\n\t* gcc.target/riscv/setmem-pieces-threshold.c: New test.",
+        "author": "majin2020",
+        "timestamp": "2026-11-20T23:03:42Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/25c68e98dbafddb029d9d4e1d68c4f76e85ac2bc",
+        "files": [
+          "gcc/config/riscv/riscv-string.cc",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/setmem-cbo-threshold.c",
+          "gcc/testsuite/gcc.target/riscv/setmem-pieces-threshold.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-string.cc",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/setmem-cbo-threshold.c",
+          "path:gcc/testsuite/gcc.target/riscv/setmem-pieces-threshold.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "5f08a7e7a52c1aa634f7fe4e63ce22350fd85e1a",
+        "title": "[PATCH] RISC-V: Keep scalar memcmp tail loads within the requested range",
+        "body": "Loading a full word and discarding its trailing bytes still reads\npast a partial tail.  Split the tail into naturally sized loads\nbefore comparing it.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-string.cc\n\t(emit_memcmp_scalar_load_and_compare): Load only the remaining bytes.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/cmpmemsi-tail-safe.c: New test.",
+        "author": "majin2020",
+        "timestamp": "2026-11-20T23:02:00Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/5f08a7e7a52c1aa634f7fe4e63ce22350fd85e1a",
+        "files": [
+          "gcc/config/riscv/riscv-string.cc",
+          "gcc/testsuite/gcc.target/riscv/cmpmemsi-tail-safe.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-string.cc",
+          "path:gcc/testsuite/gcc.target/riscv/cmpmemsi-tail-safe.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "2d5b266733b5bd4157a4be05868ce1f070458e20",
+        "title": "[PATCH 4/5] RISC-V: Use Zbkc for wide CRC64 updates on RV64",
+        "body": "Use clmul and clmulh for reversed CRC64 updates that consume 32 or\n64 bits on RV64 with Zbkc.  Each update replaces four or eight byte\ntable lookups.  Zbc targets already use clmulr.\n\nShift the reflected polynomial left by one to align the high product.\nIf the shift drops its top bit, XOR the multiplicand into the result.\n\nTo choose the cutoff, I compared the multiply sequence with table lookups\nat all four input widths on a SpacemiT K1 and in gem5.  The benchmark\nused a warm 4 KiB buffer and -O2 -march=rv64gc_zbkc.  Negative values\nin the table indicate a reduction in cycles.  K1 figures are\nmedians over 20 paired runs.  The gem5 Minor and four-wide O3 models\nused their integer multiply units for clmul and clmulh.\n\n                  Inlined update             One call per update\n  Input bits      K1      Minor       O3           K1       O3\n           8   +22.7%    +20.0%   +24.9%       +61.8%   +50.2%\n          16   -27.0%    -23.7%   -37.5%       +22.3%   -24.8%\n          32   -59.2%    -57.6%   -68.7%       -33.2%   -65.4%\n          64   -83.1%    -81.1%   -87.5%       -70.5%   -82.6%\n\nFor 16-bit inputs, a separate call materializes the multiply constants\non each update and regresses on K1.  The byte loop was also sensitive\nto the gem5 execution unit.  With the default ALU mapping it took 24.9%\nfewer cycles on O3.  The 32- and 64-bit updates saved cycles on K1 and in\nboth gem5 mappings.\n\nTesting gcc.target/riscv/crc-*.c with make -j4 report-gcc on RV32GC\nand RV64GC showed no regressions.\n\ngcc/ChangeLog:\n\n\t* config/riscv/bitmanip.md (crc_rev<ANYI1:mode><ANYI:mode>4):\n\tUse Zbkc for 32- and 64-bit inputs to CRC64.\n\t* config/riscv/riscv.cc (riscv_optab_supported_p): Update comment.\n\t(expand_reversed_crc_using_clmul): Correct the high product for\n\ta full-width polynomial when clmulr is unavailable.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/crc-rev-zbkc.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-20T22:56:42Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/2d5b266733b5bd4157a4be05868ce1f070458e20",
+        "files": [
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/crc-rev-zbkc.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:correct",
+          "keyword:compiler-option:-march",
+          "keyword:hardware:spacemit",
+          "path:gcc/config/riscv/bitmanip.md",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/crc-rev-zbkc.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "78d2ef518863a02e9a0d0edcef6e6ecf58b06f85",
+        "title": "[PATCH v2] RISC-V: Hoist VXRM assignments despite calls",
+        "body": "We found in x264, after the LTO patches, some pixel_avg related\nfunctions get inlined into their callers and VXRM can no longer be\nhoisted to the function epilogue.  This patch relaxes the hoist\ncondition so that it can hoist VXRM writes even if the function has\ncalls.  We can ignore the function calls in singleton_vxrm_need, because\neven if we insert a redundant VXRM assignment at the start, later DCE\ncan remove that.  There should be no correctness issue either as the\nregular LCM algorithm always works.  This version was suggested by Jeff.\nThe test expectations were written by LLM.  Regtested on rv64gcv and\nrv32gcv.\n\nAssisted-by: Codex\n\n\tPR target/127086\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.cc (singleton_vxrm_need): Allow calls to be\n\tignored.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/autovec/pr127086.c: New test.",
+        "author": "garthlei",
+        "timestamp": "2026-11-20T22:49:57Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/78d2ef518863a02e9a0d0edcef6e6ecf58b06f85",
+        "files": [
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/pr127086.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:correctness",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/pr127086.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "6b770d84867c112bbe0db9176da6f860705e99c5",
+        "title": "RISC-V: Reuse legal VTYPE for whole-register moves",
+        "body": "Whole-register moves require vill to be clear, but do not depend on the\nother VTYPE fields or on VL.  The vsetvl pass currently derives a ratio\nand policy requirement from their RTL mode.  This can introduce a\nvsetivli with AVL zero before a move and another configuration after it,\neven when a suitable legal configuration is already available.\n\nRepresent these moves as valid demands without SEW/LMUL, policy or AVL\nconstraints.  Extend the existing demand rules so that any known legal\nconfiguration satisfies such a demand, while the demand alone cannot\nsatisfy a subsequent instruction's specific SEW/LMUL requirements.\n\nRegtested on rv64gcv and rv32gcv, no regression.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-vsetvl.cc (enum class sew_lmul_demand_type):\n\tAdd legal_vtype.\n\t(vsetvl_info::normalize_demand): Handle it.\n\t(vsetvl_info::parse_insn): Give whole-register moves an unconstrained\n\tvalid demand.\n\t(vsetvl_info::dump): Print the legal-VTYPE demand.\n\t(pre_vsetvl::preds_all_same_avl_and_ratio_p): Reject legal-VTYPE-only\n\tdemands when inferring the incoming ratio.\n\t(pre_vsetvl::pre_global_vsetvl_info): Likewise for local inference.\n\t* config/riscv/riscv-vsetvl.def: New rules.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/base/whole-move-vtype-1.c: New test.\n\t* gcc.target/riscv/rvv/base/whole-move-vtype-2.c: New test.",
+        "author": "garthlei",
+        "timestamp": "2026-11-20T11:17:24Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/6b770d84867c112bbe0db9176da6f860705e99c5",
+        "files": [
+          "gcc/config/riscv/riscv-vsetvl.cc",
+          "gcc/config/riscv/riscv-vsetvl.def",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/whole-move-vtype-1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/whole-move-vtype-2.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:regression",
+          "path:gcc/config/riscv/riscv-vsetvl.cc",
+          "path:gcc/config/riscv/riscv-vsetvl.def",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/whole-move-vtype-1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/whole-move-vtype-2.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "27a363607ed79235c112c044daa8501e9d1b4d6d",
+        "title": "RISC-V: Use rori and xori for a complemented sign bit with Zbkb",
+        "body": "The splitter for a one-bit left rotation with the incoming bit inverted\nemits rori and xori.  Enable it for Zbkb, which also provides rori.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.md: Enable the rotate-and-invert splitter\n\tfor Zbkb.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/pr121778-3.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-20T05:25:24Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/27a363607ed79235c112c044daa8501e9d1b4d6d",
+        "files": [
+          "gcc/config/riscv/riscv.md",
+          "gcc/testsuite/gcc.target/riscv/pr121778-3.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv.md",
+          "path:gcc/testsuite/gcc.target/riscv/pr121778-3.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "2666438724c3364795e733f53115af0f7b018770",
+        "title": "RISC-V: Fix big-endian 2*XLEN scalar register-pair order",
+        "body": "The RISC-V psABI requires named 2 * XLEN scalar arguments and\nreturn values to use significance-based register-pair ordering:\nthe lower-order XLEN bits are passed in the lower-numbered register,\nand the higher-order XLEN bits are passed in the higher-numbered\nregister.  This ordering is independent of endianness and applies\nto both RV32 and RV64.  On big-endian targets, significance ordering\ndiffers from memory-layout ordering.\n\nKeep anonymous variadic arguments and aggregates on the existing\nmemory-layout ordering path, so va_arg spill layout remains\ncorrect on big-endian targets.  Floating-point reals also remain on the\nmemory-layout ordering path according to the psABI.\n\nThe relevant big-endian calling-convention rules were introduced by the\nRISC-V ELF psABI change recently [1].\n\n[1] https://github.com/riscv-non-isa/riscv-elf-psabi-doc/pull/470\n\nCo-authored-by: Eldar Osmanovic <eldar.osmanovic@htecgroup.com>\nSigned-off-by: Djordje Todorovic <djordje.todorovic@htecgroup.com>\nSigned-off-by: Eldar Osmanovic <eldar.osmanovic@htecgroup.com>\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.cc (riscv_2xlen_significance_scalar_p):\n\tNew function.\n\t(riscv_pass_2xlen_scalar_gpr_pair): Likewise.\n\t(riscv_get_arg_info): Use significance-based ordering for named\n\t2 * XLEN scalar arguments and return values.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/abi/rv32be-abi-2xlen-aggregate-return.c: New test.\n\t* gcc.target/riscv/abi/rv32be-abi-2xlen-aggregate.c: New test.\n\t* gcc.target/riscv/abi/rv32be-abi-2xlen-float-incoming.c: New test.\n\t* gcc.target/riscv/abi/rv32be-abi-2xlen-scalar-arg.c: New test.\n\t* gcc.target/riscv/abi/rv32be-abi-2xlen-scalar-return.c: New test.\n\t* gcc.target/riscv/abi/rv64be-abi-2xlen-scalar-incoming.c: New test.\n\t* gcc.target/riscv/abi/rv64be-abi-2xlen-vararg.c: New test.",
+        "author": "djtodoro",
+        "timestamp": "2026-11-19T19:37:57Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/2666438724c3364795e733f53115af0f7b018770",
+        "files": [
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-aggregate-return.c",
+          "gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-aggregate.c",
+          "gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-float-incoming.c",
+          "gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-scalar-arg.c",
+          "gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-scalar-return.c",
+          "gcc/testsuite/gcc.target/riscv/abi/rv64be-abi-2xlen-scalar-incoming.c",
+          "gcc/testsuite/gcc.target/riscv/abi/rv64be-abi-2xlen-vararg.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "keyword:profile-abi:abi",
+          "keyword:profile-abi:psabi",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-aggregate-return.c",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-aggregate.c",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-float-incoming.c",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-scalar-arg.c",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv32be-abi-2xlen-scalar-return.c",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv64be-abi-2xlen-scalar-incoming.c",
+          "path:gcc/testsuite/gcc.target/riscv/abi/rv64be-abi-2xlen-vararg.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "51f30518b93bc7850fb05fb0c66224a2fea2ce6b",
+        "title": "Rename gdb::make_array_view to gdb::make_span",
+        "body": "This renames gdb::make_array_view to gdb::make_span.  This isn't a\nstandard function, but it made sense to me to keep the names in sync.\n\nThis renaming was mostly done by perl script.\n\nBug: https://sourceware.org/bugzilla/show_bug.cgi?id=31422\nApproved-By: Simon Marchi <simon.marchi@efficios.com>",
+        "author": "tromey",
+        "timestamp": "2026-11-19T16:02:40Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/51f30518b93bc7850fb05fb0c66224a2fea2ce6b",
+        "files": [
+          "gdb/ada-exp-parser.c",
+          "gdb/ada-lang.c",
+          "gdb/ada-valprint.c",
+          "gdb/alpha-tdep.c",
+          "gdb/amd-dbgapi-target.c",
+          "gdb/arm-tdep.c",
+          "gdb/block.h",
+          "gdb/compile/compile-object-run.c",
+          "gdb/disasm.c",
+          "gdb/dwarf2/attribute.h",
+          "gdb/dwarf2/call-site.h",
+          "gdb/dwarf2/expr.c",
+          "gdb/dwarf2/frame.c",
+          "gdb/dwarf2/frame.h",
+          "gdb/dwarf2/loc.c",
+          "gdb/dwarf2/loc.h",
+          "gdb/dwarf2/read-debug-names.c",
+          "gdb/dwarf2/read.c",
+          "gdb/eval.c",
+          "gdb/extract-store-integer.c",
+          "gdb/extract-store-integer.h",
+          "gdb/f-lang.c",
+          "gdb/gdb_bfd.c",
+          "gdb/gdbtypes.h",
+          "gdb/guile/scm-value.c",
+          "gdb/i386-tdep.c",
+          "gdb/i387-tdep.c",
+          "gdb/ia64-tdep.c",
+          "gdb/infcall.c",
+          "gdb/jit.c",
+          "gdb/m68k-tdep.c",
+          "gdb/mips-tdep.c",
+          "gdb/ppc-sysv-tdep.c",
+          "gdb/python/py-value.c",
+          "gdb/regcache.c",
+          "gdb/regcache.h",
+          "gdb/remote.c",
+          "gdb/riscv-ravenscar-thread.c",
+          "gdb/riscv-tdep.c",
+          "gdb/rs6000-tdep.c",
+          "gdb/unittests/span-selftests.c",
+          "gdb/valops.c",
+          "gdb/valprint.c",
+          "gdb/value.c",
+          "gdbserver/regcache.cc",
+          "gdbsupport/common-regcache.h",
+          "gdbsupport/span.h"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:bug",
+          "path:gdb/riscv-ravenscar-thread.c",
+          "path:gdb/riscv-tdep.c"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "20a3bfdbee7e4615e96d779744e25e272beb1f4c",
+        "title": "RISC-V: Add no-op relax pass 0 to update section VMAs before shortening [PR34979]",
+        "body": "When ldelf_map_segments invokes lang_relax_sections (true) after either\nbfd_elf_discard_info edits .eh_frame or bfd_elf_map_sections_to_segments\nincreases elf_program_header_size (growing SIZEOF_HEADERS),\nlang_size_sections_1 walks the linker script top-down and updates each\noutput section's VMA immediately before invoking bfd_relax_section on\nits input sections.\n\nAs a result, when relaxing an earlier output section (such as .text)\nthat calls a symbol in a later output section, the earlier output\nsection already has its new VMA (shifted forward by the SIZEOF_HEADERS\nincrease), whereas the later output section still holds its stale VMA\nfrom the previous iteration.\n\nAlthough _bfd_riscv_relax_call and _bfd_riscv_relax_jal already reserve\nmax_alignment slack for alignment-induced section movement, max_alignment\ncan be smaller than the SIZEOF_HEADERS growth (for example, max_alignment\nis 8 bytes while 2 * sizeof(Elf64_Phdr) is 112 bytes).  The temporary\nstale-VMA discrepancy causes _bfd_riscv_relax_call to underestimate the\nforward PC-relative offset and irreversibly shorten auipc+jalr into jal,\nwhich then overflows R_RISCV_JAL once the target output section's VMA is\nupdated:\n\n  relocation truncated to fit: R_RISCV_JAL against symbol `...'\n\nPer Alan Modra's suggestion, prepend a no-op \"layout\" pass at pass 0 in\nbfd_elfNN_riscv_init_relax_passes so that all output section VMAs are\nrecalculated consistently before the \"shorten\" pass runs, without adding\nan extra sizing pass to other targets.\n\nbfd/\n\tPR ld/34979\n\t* elfnn-riscv.c (struct riscv_relax_pass): Document NULL select.\n\t(riscv_relax_pass_layout): New no-op relax pass.\n\t(bfd_elfNN_riscv_init_relax_passes): Register\n\triscv_relax_pass_layout as pass 0.\n\t(_bfd_riscv_relax_section): Return early when pass->select is\n\tNULL.\n\nld/\n\tPR ld/34979\n\t* testsuite/ld-riscv-elf/pr34979.s: New test source.\n\t* testsuite/ld-riscv-elf/pr34979-rv32.d: New test.\n\t* testsuite/ld-riscv-elf/pr34979-rv64.d: New test.\n\t* testsuite/ld-riscv-elf/ld-riscv-elf.exp: Run pr34979-rv32 and\n\tpr34979-rv64.\n\nSigned-off-by: Zhuo Zhi <xeonacid@archlinuxcn.org>",
+        "author": "Xeonacid",
+        "timestamp": "2026-11-19T08:49:05Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/20a3bfdbee7e4615e96d779744e25e272beb1f4c",
+        "files": [
+          "bfd/elfnn-riscv.c",
+          "ld/testsuite/ld-riscv-elf/ld-riscv-elf.exp",
+          "ld/testsuite/ld-riscv-elf/pr34979-rv32.d",
+          "ld/testsuite/ld-riscv-elf/pr34979-rv64.d",
+          "ld/testsuite/ld-riscv-elf/pr34979.s"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:bfd/elfnn-riscv.c",
+          "path:ld/testsuite/ld-riscv-elf/ld-riscv-elf.exp",
+          "path:ld/testsuite/ld-riscv-elf/pr34979-rv32.d",
+          "path:ld/testsuite/ld-riscv-elf/pr34979-rv64.d",
+          "path:ld/testsuite/ld-riscv-elf/pr34979.s",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "440515ea003d11ebcd1a1ea1ab537e030727f1b3",
+        "title": "Make insn location an rtx_insn member",
+        "body": "INSN_LOCATION and INSN_HAS_LOCATION already take an rtx_insn *.  Read\nthe location with location, store it with set_location, and test it\nwith has_location.\n\ngcc/ChangeLog:\n\n\t* rtl.h (rtx_insn::location, rtx_insn::set_location,\n\trtx_insn::has_location): New functions.  Remove INSN_LOCATION\n\tand INSN_HAS_LOCATION.\n\t(RTL_LOCATION): Use location.\n\t* cfgcleanup.cc: Use location and set_location.\n\t* cfghooks.cc: Use location and has_location.\n\t* cfgloop.cc: Use has_location.\n\t* cfgrtl.cc: Use location, set_location, and has_location.\n\t* combine.cc: Use location and set_location.\n\t* compare-elim.cc: Likewise.\n\t* config/aarch64/aarch64-speculation.cc: Likewise.\n\t* config/arm/arm.cc: Likewise.\n\t* config/avr/avr.cc: Likewise.\n\t* config/bfin/bfin.cc: Likewise.\n\t* config/bpf/bpf.cc: Use has_location.\n\t* config/c6x/c6x.cc: Use location and set_location.\n\t* config/i386/i386-features.cc: Likewise.\n\t* config/microblaze/microblaze.cc: Likewise.\n\t* config/mips/mips.cc: Likewise.\n\t* config/nvptx/nvptx.md: Likewise.\n\t* config/riscv/riscv-sr.cc: Likewise.\n\t* config/sh/sh.cc: Likewise.\n\t* config/sparc/sparc.cc: Likewise.\n\t* dumpfile.cc: Likewise.\n\t* emit-rtl.cc: Likewise.\n\t* except.cc: Likewise.\n\t* final.cc: Use location and has_location.\n\t* gcse.cc: Use location and set_location.\n\t* hierarchical_discriminator.cc: Use location and has_location.\n\t* ifcvt.cc: Use location and set_location.\n\t* ira-emit.cc: Likewise.\n\t* modulo-sched.cc: Use has_location.\n\t* print-rtl.cc: Likewise.\n\t* recog.cc: Use location and set_location.\n\t* reorg.cc: Likewise.\n\t* var-tracking.cc: Likewise.\n\t* gdbinit.in: Skip location, set_location, and has_location.\n\nSigned-off-by: Trevor Saunders <tbsaunde@tbsaunde.org>",
+        "author": "tbsaunde",
+        "timestamp": "2026-11-19T02:15:17Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/440515ea003d11ebcd1a1ea1ab537e030727f1b3",
+        "files": [
+          "gcc/cfgcleanup.cc",
+          "gcc/cfghooks.cc",
+          "gcc/cfgloop.cc",
+          "gcc/cfgrtl.cc",
+          "gcc/combine.cc",
+          "gcc/compare-elim.cc",
+          "gcc/config/aarch64/aarch64-speculation.cc",
+          "gcc/config/arm/arm.cc",
+          "gcc/config/avr/avr.cc",
+          "gcc/config/bfin/bfin.cc",
+          "gcc/config/bpf/bpf.cc",
+          "gcc/config/c6x/c6x.cc",
+          "gcc/config/i386/i386-features.cc",
+          "gcc/config/microblaze/microblaze.cc",
+          "gcc/config/mips/mips.cc",
+          "gcc/config/nvptx/nvptx.md",
+          "gcc/config/riscv/riscv-sr.cc",
+          "gcc/config/sh/sh.cc",
+          "gcc/config/sparc/sparc.cc",
+          "gcc/dumpfile.cc",
+          "gcc/emit-rtl.cc",
+          "gcc/except.cc",
+          "gcc/final.cc",
+          "gcc/gcse.cc",
+          "gcc/gdbinit.in",
+          "gcc/hierarchical_discriminator.cc",
+          "gcc/ifcvt.cc",
+          "gcc/ira-emit.cc",
+          "gcc/modulo-sched.cc",
+          "gcc/print-rtl.cc",
+          "gcc/recog.cc",
+          "gcc/reorg.cc",
+          "gcc/rtl.h",
+          "gcc/var-tracking.cc"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-sr.cc",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "357b4a26b693fa7b6e6ff8f6609184341737a1f3",
+        "title": "RISC-V: Fix reg overlap for vs1 of vwsub[u].wv",
+        "body": "The vs2 of the vwsub[u].wv is read with EEW = 2 * SEW while the vs1\nis read with EEW = SEW.  The section 5.2 of the vector spec reserves\nany encoding in which one vector register supplies source operands\nwith two or more different EEWs.  Thus, the vs1 must not fall inside\nthe vs2 register group, but we may have below asm dump when the vs1\ncomes from the vs2 register group.\n\n  vwsub.wv v6,v2,v2\n\nLike the vfwsub.wv, take the Wn4 constraint for the operand 3 (aka vs2)\nof the vwsub[u].wv.  See below issue of the riscv-isa-manual for more\ndetails.\n\n  https://github.com/riscv/riscv-isa-manual/issues/2350\n\ngcc/ChangeLog:\n\n\t* config/riscv/vector.md: Take the Wn4 constraint for the\n\toperand 3 of the vwsub[u].wv.\n\nSigned-off-by: Pan Li <pan2.li@intel.com>",
+        "author": "Incarnation-p-lee",
+        "timestamp": "2026-11-19T01:27:40Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/357b4a26b693fa7b6e6ff8f6609184341737a1f3",
+        "files": [
+          "gcc/config/riscv/vector.md"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/vector.md",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "ded50ad7dcf6297a95dcc0a2b59ef31f25d3b68c",
+        "title": "RISC-V: Fix zvfh iterators.",
+        "body": "The VWEXTF VLS SF modes are misses TARGET_ZVFH. This is a bit\nnon-obvious because the iterator specifies the result mode and the\nsource mode is the one with the requirement.  Likely a copy-and-pasto\nfrom another iterator.\n\nThis patch just adds TARGET_ZVFH to the affected modes.\n\ngcc/ChangeLog:\n\n\t* config/riscv/vector-iterators.md: Add TARGET_ZVFH to VWEXTF\n\tVLS SF modes.",
+        "author": "Robin Dapp",
+        "timestamp": "2026-11-18T20:34:00Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/ded50ad7dcf6297a95dcc0a2b59ef31f25d3b68c",
+        "files": [
+          "gcc/config/riscv/vector-iterators.md"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "keyword:isa-extension:zvfh",
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/vector-iterators.md",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "f6ff8dc86aa77532192a70c54a1448dc2a083520",
+        "title": "RISC-V: Always record largest type for conv-dynamic [PR128841].",
+        "body": "If the type is unusable for -mrvv-max-lmul=conv-dynamic in\nrecord_type_sizes, we just return.  It can happen that all types\nare unusable and we end up dereferencing a NULL largest_type.\n\nThis patch always records a char type so we have something to work with\nlater, even if we don't raise LMUL.\n\n\tPR target/128841\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-vector-costs.cc (costs::record_type_sizes):\n\tRecord char as largest_type if type is unusable.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/autovec/pr128841.c: New test.",
+        "author": "Robin Dapp",
+        "timestamp": "2026-11-18T20:29:40Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/f6ff8dc86aa77532192a70c54a1448dc2a083520",
+        "files": [
+          "gcc/config/riscv/riscv-vector-costs.cc",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/pr128841.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "vector-crypto-hypervisor",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:vector-crypto-hypervisor:vector",
+          "path:gcc/config/riscv/riscv-vector-costs.cc",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/pr128841.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 向量、密码学或虚拟化相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "sailfishos-mirror/glibc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "64a191063925d6b8844f5185e34be19f4d2e49c1",
+        "title": "riscv: Terminate the frame-pointer chain at entry points [BZ #34950]",
+        "body": "_start, __thread_start and __thread_start_clone3 do not clear s0, so\nthe outermost frame record can link to a stale value instead of NULL.\nThe RISC-V psABI requires \"The end of the frame record chain is\nindicated by a NULL pointer appearing as the next link in the chain\"\n[1].  Frame-pointer unwinders such as perf --call-graph fp follow the\nstale link into unrelated memory.\n\nClear s0 at the three entry points, as x86_64 (xorl %ebp, %ebp) and\naarch64 (mov x29, 0) already do in start.S, clone.S and clone3.S.\n\n[1] https://github.com/riscv-non-isa/riscv-elf-psabi-doc/blob/main/riscv-cc.adoc#frame-pointer-convention\n\nSigned-off-by: Tommy Chen <gcchen@google.com>\nReviewed-by: Peter Bergner <bergner@tenstorrent.com>",
+        "author": "dl8sd11",
+        "timestamp": "2026-11-18T14:42:56Z",
+        "url": "https://github.com/sailfishos-mirror/glibc/commit/64a191063925d6b8844f5185e34be19f4d2e49c1",
+        "files": [
+          "sysdeps/riscv/start.S",
+          "sysdeps/unix/sysv/linux/riscv/clone.S",
+          "sysdeps/unix/sysv/linux/riscv/clone3.S"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "profile-abi",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:profile-abi:psabi",
+          "path:sysdeps/riscv/start.S",
+          "path:sysdeps/unix/sysv/linux/riscv/clone.S",
+          "path:sysdeps/unix/sysv/linux/riscv/clone3.S",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V Profile 或 ABI相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "fb66e0c3e24743e415c50eff069e61a935134e92",
+        "title": "RISC-V: Combine zero-extended word masks with Zbs operations",
+        "body": "Use bset, binv and bclr when a zero-extended word-sized bit mask is\ncombined with a 64-bit value. Match the canonical complemented form\ndirectly with Zbs alone, keeping the SImode shift and its count mask.\n\ngcc/ChangeLog:\n\n\t* config/riscv/bitmanip.md (*<bit_optab>di_zext_si): New pattern.\n\t(*bclrdi_zext_si): Ditto.\n\t(*bclrdi_zext_si_canonical): Ditto.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/zbs-word-mask-2.c: New test.\n\t* gcc.target/riscv/zbs-word-mask.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-18T14:41:14Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/fb66e0c3e24743e415c50eff069e61a935134e92",
+        "files": [
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/testsuite/gcc.target/riscv/zbs-word-mask-2.c",
+          "gcc/testsuite/gcc.target/riscv/zbs-word-mask.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/bitmanip.md",
+          "path:gcc/testsuite/gcc.target/riscv/zbs-word-mask-2.c",
+          "path:gcc/testsuite/gcc.target/riscv/zbs-word-mask.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "ace34007589579c27cbe0b40575466d351bd049d",
+        "title": "RISC-V: Preserve masks when complementing shift counts",
+        "body": "Keep the five- or six-bit mask when rewriting a shift count as a\ncomplement. Dropping it can produce wrong code when combine later\nselects an XLEN-wide Zbs instruction for a word mask.\n\nPreserve the masks in both the native and word splitters. Existing\nmasked shift patterns still emit the same instructions. Add a runtime\ntest for narrow counts derived from 31 - y and check that PR123838\nstill needs no separate masking instruction.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.md: Preserve count masks in the native and\n\tword shift-complement splitters.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/pr123838.c: Check for no extra andi.\n\t* gcc.target/riscv/shift-count-complement-1.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-18T14:41:09Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/ace34007589579c27cbe0b40575466d351bd049d",
+        "files": [
+          "gcc/config/riscv/riscv.md",
+          "gcc/testsuite/gcc.target/riscv/pr123838.c",
+          "gcc/testsuite/gcc.target/riscv/shift-count-complement-1.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv.md",
+          "path:gcc/testsuite/gcc.target/riscv/pr123838.c",
+          "path:gcc/testsuite/gcc.target/riscv/shift-count-complement-1.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "146c81019b20e5c74c886a72fc5a1b29cf9767cd",
+        "title": "RISC-V: Add ascending floating-point load/store pair fusion",
+        "body": "Add a future-facing capability for adjacent single- or\ndouble-precision floating-point loads or stores whose addresses share a\nbase and increase by one access size.  Reuse the pair matcher shared\nwith integer pairs.\n\nLeave the capability disabled and XFAIL its positive dump check.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fusion_mem_rules): Add\n\tRISCV_FUSE_FLDFST_PAIR_INC.\n\t(riscv_fuse_fldfst_pair_inc): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_FLDFST_PAIR_INC.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_FLDFST_PAIR_INC.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-fldfst-pair-inc.c: New test.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:36Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/146c81019b20e5c74c886a72fc5a1b29cf9767cd",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-fldfst-pair-inc.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-fldfst-pair-inc.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "6c695e3e27d6447289e6faa93cf9f8aaec874d36",
+        "title": "RISC-V: Generalize LDPREINCREMENT macro-fusion recognition",
+        "body": "Allow LDPREINCREMENT to match non-word ADDI-type in-place address\nupdates followed by scalar integer or floating-point loads.  Support\nregister-plus-offset and LO_SUM addresses, self moves, and either\nload-destination relationship.\n\nPut the common pre/post-index load/store constraints in a\nparameterized helper for later fusion rules.  For stores, reject\noverlap between the updated base and any register used by the store\ndata, including RV32 Zilsd register pairs.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_indexed_mem_p): New\n\tfunction.  Check overlap with the complete store-data register range.\n\t(riscv_fuse_ldpreincrement): Use it and accept scalar integer or\n\tfloating-point loads.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-preindex-load.c: New test.\n\t* gcc.target/riscv/fusion-preindex-load-rtl.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:51:09Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/6c695e3e27d6447289e6faa93cf9f8aaec874d36",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/testsuite/gcc.target/riscv/fusion-preindex-load-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-preindex-load.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-preindex-load-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-preindex-load.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "c50569c941a47dcc765cc4566663292809af968c",
+        "title": "RISC-V: Add LOGIC_LOGIC macro-fusion recognition",
+        "body": "Recognize supported logical instruction pairs while enforcing their\ndestination, dependency, and source-count constraints.  Reuse the common\nANDI classifier for canonical ANDI and zero-extend RTL forms.\n\nLeave the fusion disabled by default.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_insn_is_logical_type_p): New\n\tfunction.\n\t(riscv_fuse_logic_logic): Likewise.\n\t(riscv_fusion_table): Add RISCV_FUSE_LOGIC_LOGIC.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_LOGIC_LOGIC.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-logic-logic.c: New test.\n\t* gcc.target/riscv/fusion-logic-logic-zbkb.c: Likewise.\n\t* gcc.target/riscv/fusion-special-positive-rtl-logic-logic.c:\n\tLikewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:56Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/c50569c941a47dcc765cc4566663292809af968c",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-logic-logic-zbkb.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-logic-logic.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-logic-logic.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-logic-logic-zbkb.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-logic-logic.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-logic-logic.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "0355aff1c17cf1411e8d52d9745a3bb62d3e7fc1",
+        "title": "RISC-V: Add ANDI_ADD macro-fusion recognition",
+        "body": "Recognize ANDI followed by an ADD/ADDI-type instruction when the\nresult register forms the required dependency.  An ADD may use the ANDI\nresult as both source operands; no source-inequality constraint is\nimposed.  Use RTL to test ADDIW without earlier passes replacing it\nwith ADDI.\n\nLeave the fusion disabled by default.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_andi_add): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_ANDI_ADD.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_ANDI_ADD.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-andi-add-addi.c: New test.\n\t* gcc.target/riscv/fusion-andi-addiw-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-andi-adduw-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-special-positive-rtl-andi-add.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:53Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/0355aff1c17cf1411e8d52d9745a3bb62d3e7fc1",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-andi-add-addi.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-andi-addiw-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-andi-adduw-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-andi-add.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-andi-add-addi.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-andi-addiw-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-andi-adduw-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-andi-add.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "c4a190440076eb48dcc83536a3065fe0dbcac24b",
+        "title": "RISC-V: Add ADD_ANDI macro-fusion recognition",
+        "body": "Recognize ADD/ADDI-type instructions followed by ANDI when the result\nregister forms the required dependency.  Parameterize the ANDI\nclassifier so the new recognizer and existing B_ALUI logic share RTL\nparsing.\n\nLeave the fusion disabled by default.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_insn_is_add_addi_p): New\n\tfunction.\n\t(riscv_insn_is_andi_type_p): Likewise.\n\t(riscv_fuse_b_alui): Reuse the ANDI matcher.\n\t(riscv_fuse_add_andi): New function.\n\t(riscv_fusion_table): Add RISCV_FUSE_ADD_ANDI.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_ADD_ANDI.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-add-addi-andi.c: New test.\n\t* gcc.target/riscv/fusion-mv-li-andi-rtl.c: Likewise.\n\t* gcc.target/riscv/fusion-special-positive-rtl-add-andi.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:48Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/c4a190440076eb48dcc83536a3065fe0dbcac24b",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-add-addi-andi.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-mv-li-andi-rtl.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-add-andi.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-add-addi-andi.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-mv-li-andi-rtl.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-special-positive-rtl-add-andi.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "e231dd9a5dfaa63df8fa6f11e251eb3b2d1adacc",
+        "title": "RISC-V: Add ADD_ST macro-fusion recognition",
+        "body": "Recognize ADD, ADDW, or ADD.UW followed by an undisplaced scalar\ninteger store that uses the add result as its address.  Keep the\nstore-data constraint separate from the common add-memory matcher.\nReject stores whose data overlaps the add result, including either\nregister of an RV32 Zilsd store.\n\nLeave the fusion disabled by default.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_fuse_add_st): New function.\n\tCheck overlap with the complete store-data register range.\n\tUse the parsed memory register for overlap checks.\n\t(riscv_fusion_table): Add RISCV_FUSE_ADD_ST.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_ADD_ST.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-add-st.c: New test.\n\t* gcc.target/riscv/fusion-addw-adduw-st.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:45Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/e231dd9a5dfaa63df8fa6f11e251eb3b2d1adacc",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-add-st.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-st.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-add-st.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-st.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "0f42dd3a4f89e3dbebb6280b09fb391f64ad4da4",
+        "title": "RISC-V: Generalize LDINDEXED macro-fusion recognition",
+        "body": "Allow LDINDEXED to match ADD, ADDW, or ADD.UW followed by an\nundisplaced scalar integer load.  The load may overwrite the computed\naddress or use a different destination.\n\nShare the add-plus-memory structural matching with the following\nADD_ST fusion patch.  The ADD classifier can optionally report wordness\nfor fusion rules that require matching-width operations.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_set_is_addw_p): New function.\n\t(riscv_insn_is_add_type_p): New function.  Optionally report whether\n\tthe instruction is a word form.\n\t(riscv_fuse_add_mem_p): New function.\n\t(riscv_fuse_ldindexed): Use the common matcher and accept ADDW,\n\tADD.UW, and either load-destination relationship.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-add-ldst.c: New test.\n\t* gcc.target/riscv/fusion-addw-adduw-ldst.c: Likewise.\n\t* gcc.target/riscv/fusion-load-dest-equal-rtl-add-ldst.c: Likewise.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:40Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/0f42dd3a4f89e3dbebb6280b09fb391f64ad4da4",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/testsuite/gcc.target/riscv/fusion-add-ldst.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-ldst.c",
+          "gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-add-ldst.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-add-ldst.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-addw-adduw-ldst.c",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-load-dest-equal-rtl-add-ldst.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "16529cbfd47efae4cac0ae23b08683fec8ec5ec7",
+        "title": "RISC-V: Add SUB_SEQZ macro-fusion recognition",
+        "body": "Recognize SUB/SUBW followed by SEQZ/SNEZ when the operations have\nthe required producer-consumer and destination relationships.  Leave\nthe fusion disabled by default.\n\nAssisted-by: qwenwork\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv-fusion.cc (riscv_insn_is_sub_type_p): New\n\tfunction.\n\t(riscv_fuse_sub_seqz): Likewise.\n\t(riscv_fusion_table): Add RISCV_FUSE_SUB_SEQZ.\n\t* config/riscv/riscv-protos.h (enum riscv_fusion_pairs): Add\n\tRISCV_FUSE_SUB_SEQZ.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/fusion-sub-seqz-snez.c: New test.\n\nSigned-off-by: Jin Ma <jinma@linux.alibaba.com>",
+        "author": "majin2020",
+        "timestamp": "2026-11-18T12:50:34Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/16529cbfd47efae4cac0ae23b08683fec8ec5ec7",
+        "files": [
+          "gcc/config/riscv/riscv-fusion.cc",
+          "gcc/config/riscv/riscv-protos.h",
+          "gcc/testsuite/gcc.target/riscv/fusion-sub-seqz-snez.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "medium",
+        "matched_rules": [
+          "path:gcc/config/riscv/riscv-fusion.cc",
+          "path:gcc/config/riscv/riscv-protos.h",
+          "path:gcc/testsuite/gcc.target/riscv/fusion-sub-seqz-snez.c",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "72f8433690e893410155a14c22d72dc435b9f9e2",
+        "title": "RISC-V: Pass the detected core with -mcpu=native",
+        "body": "-mcpu=native becomes -march=<detected ISA> -mtune=<detected core>, so\ncc1 never sees -mcpu.  Later patches take per-core settings, such as\nerrata, from -mcpu, and they would be lost.\n\nAlso pass -mcpu=<core> when the driver knows the core.  The detected\n-march still wins over the core's default ISA.\n\ngcc/ChangeLog:\n\n\t* config/riscv/driver-riscv.cc (host_detect_local_cpu): Handle\n\t\"cpu\".\n\t* config/riscv/riscv.h (RISCV_NATIVE_SPECS): Pass -mcpu= for\n\t-mcpu=native.\n\t* doc/invoke.texi (RISC-V Options): Say that -mcpu=native also\n\tselects the detected core.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/mcpu-native-1.c: New test.\n\t* gcc.target/riscv/mcpu-native-1.cpuinfo: New file.",
+        "author": "kito-cheng",
+        "timestamp": "2026-11-18T08:07:26Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/72f8433690e893410155a14c22d72dc435b9f9e2",
+        "files": [
+          "gcc/config/riscv/driver-riscv.cc",
+          "gcc/config/riscv/riscv.h",
+          "gcc/doc/invoke.texi",
+          "gcc/testsuite/gcc.target/riscv/mcpu-native-1.c",
+          "gcc/testsuite/gcc.target/riscv/mcpu-native-1.cpuinfo"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "hardware",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:compiler-option:-march",
+          "keyword:compiler-option:-mcpu",
+          "keyword:compiler-option:options",
+          "keyword:hardware:cpu",
+          "path:gcc/config/riscv/driver-riscv.cc",
+          "path:gcc/config/riscv/riscv.h",
+          "path:gcc/testsuite/gcc.target/riscv/mcpu-native-1.c",
+          "path:gcc/testsuite/gcc.target/riscv/mcpu-native-1.cpuinfo",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 硬件支持相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "ea7aa335f1708a0f7cac26042bb6b8e2835cf87f",
+        "title": "expr: Clear an empty constructor of a poly-sized type [PR121105]",
+        "body": "expand_constructor passed int_expr_size to store_constructor, which is\n-1 for a type whose size is a POLY_INT_CST.  The RECORD_TYPE case then\nskipped clear_storage, so an empty CONSTRUCTOR of an SVE or RVV tuple\ntype stored nothing: a register target got only a clobber and a memory\ntarget was left unchanged.  Pass the poly size instead; only types with\na POLY_INT_CST size are affected.\n\nstore_constructor now asserts that SIZE is nonnegative, so an unknown\nsize from any caller ICEs instead of leaving the object uninitialized.\n\nBootstrapped and regression tested on x86_64-pc-linux-gnu, including Ada.  On\naarch64-linux-gnu (qemu), regression tested dg.exp, aarch64.exp and\nthe SVE tests at SVE VL128, and the SVE tests at VL2048.  On\nriscv64, compiling gcc.target/riscv/rvv/base changes the asm of the new\ntest only.\n\nAssisted-by: Claude Opus 5 (Anthropic)\n\n\tPR middle-end/121105\n\ngcc/ChangeLog:\n\n\t* expr.cc (store_constructor): Assert that SIZE is nonnegative.\n\tDrop the then-redundant known_size_p check.\n\t(expand_constructor): Pass the poly_int64 size of the type to\n\tstore_constructor.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/aarch64/sve/pr121105_1.c: New test.\n\t* gcc.target/aarch64/sve/pr121105_2.c: New test.\n\t* g++.target/aarch64/sve/pr121105.C: New test.\n\t* gcc.target/riscv/rvv/base/pr121105.c: New test.\n\nSigned-off-by: Dominic P <gcc@gcc.dp11.uk>",
+        "author": "Dominic P",
+        "timestamp": "2026-11-17T17:27:57Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/ea7aa335f1708a0f7cac26042bb6b8e2835cf87f",
+        "files": [
+          "gcc/expr.cc",
+          "gcc/testsuite/g++.target/aarch64/sve/pr121105.C",
+          "gcc/testsuite/gcc.target/aarch64/sve/pr121105_1.c",
+          "gcc/testsuite/gcc.target/aarch64/sve/pr121105_2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/pr121105.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:regression",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/pr121105.c",
+          "token:riscv"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "4a92fc1db586e08864a7ed5800cbcc9684178d0d",
+        "title": "RISC-V: Handle SImode masked bit and rotate counts",
+        "body": "Allow SI and DI modes for masked bit indices and rotation counts.\nThis removes redundant masks introduced by unsigned-short promotion\non RV64, including native rotations at -O1.\n\nThe new tests passed riscv.exp on RV32 and RV64 (63 PASS each).\nC selftests and QEMU checks also passed. Six microkernels reduced\nretired instructions by 11.09-14.26% in gem5 and K1; K1 cycles decreased\nby 9.09-19.91% over 20 paired runs per kernel.\n\ngcc/ChangeLog:\n\n\t* config/riscv/bitmanip.md (*<bitmanip_optab><X:mode>3_mask)\n\t(*<bitmanip_optab>3_mask_si)\n\t(*<bitmanip_optab>si3_sext_mask): Allow SImode counts.\n\t(*<bit_optab><X:mode>_mask, *bset<X:mode>_1_mask)\n\t(*bclr<X:mode>_mask): Use an independent GPR count mode and\n\texplicit X mode names.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/zbb-rol-ror-11.c: New test.\n\t* gcc.target/riscv/zbs-masked-count-1.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-17T16:55:09Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/4a92fc1db586e08864a7ed5800cbcc9684178d0d",
+        "files": [
+          "gcc/config/riscv/bitmanip.md",
+          "gcc/testsuite/gcc.target/riscv/zbb-rol-ror-11.c",
+          "gcc/testsuite/gcc.target/riscv/zbs-masked-count-1.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "isa-extension",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:isa-extension:zbb",
+          "path:gcc/config/riscv/bitmanip.md",
+          "path:gcc/testsuite/gcc.target/riscv/zbb-rol-ror-11.c",
+          "path:gcc/testsuite/gcc.target/riscv/zbs-masked-count-1.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V ISA 扩展相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "0b13c6015560dfbcedc8d130623ba126927fba22",
+        "title": "RISC-V: Fix the cost of word packing with Zbkb",
+        "body": "Generalize the existing packh costs to cover pack as well, sharing the\nchecks for IOR, XOR and PLUS in riscv_rtx_costs. This lets combine select\npack with Zba enabled. Keep the no-Zba test and add a Zba variant that\nchecks the old sequence is removed.\n\nThe pack-family riscv.exp tests pass for RV32 and RV64. C selftests,\ndirect expression-cost checks and RV32/RV64 QEMU checks also passed.\n\nAt -O2 with RV64 Zba+Zbkb, the packing microbenchmark retires 11.10%\nfewer instructions in gem5; cycles decrease by 9.87% on Minor and\n32.77% on O3. For the complete SQLite varint decoder, instructions\ndecrease by 0.94%; Minor cycles decrease by 0.38%, while O3 cycles\nincrease by 0.63%. A direct pack instruction probe raised SIGILL on K1,\nso this was measured on gem5 only.\n\ngcc/ChangeLog:\n\n\t* config/riscv/riscv.cc (riscv_pack_expr_p): New helper.\n\t(riscv_rtx_costs): Use it to share and generalize packh costs.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/pack64-zba.c: New test.",
+        "author": "pz9115",
+        "timestamp": "2026-11-17T06:03:29Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/0b13c6015560dfbcedc8d130623ba126927fba22",
+        "files": [
+          "gcc/config/riscv/riscv.cc",
+          "gcc/testsuite/gcc.target/riscv/pack64-zba.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "bugfix",
+        "importance": "medium",
+        "matched_rules": [
+          "keyword:bugfix:fix",
+          "keyword:isa-extension:zba",
+          "path:gcc/config/riscv/riscv.cc",
+          "path:gcc/testsuite/gcc.target/riscv/pack64-zba.c",
+          "token:risc-v",
+          "token:riscv",
+          "token:rv32",
+          "token:rv64"
+        ],
+        "packaging_candidate": true
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 问题修复相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为中；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "建议人工核对上游状态和适用版本，并完成构建及回归测试后再决定打包。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "RTEMS/sourceware-mirror-binutils-gdb",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "4c5680d95a9ba2ba692fb160ba6b2f90b469fdcc",
+        "title": "gdb/testsuite: add support for running tests using QEMU",
+        "body": "While debugging failing RISC-V tests, I found myself once again in a\nsituation where running tests easily using QEMU usermode emulation\nwould be useful. Since this is something that resurfaces every now and\nthen [1], I decided to have another stab at it.\n\nThis commit adds a new \"board\" file - qemu-user.exp - that allows running\ntests using QEMU usermode emulation. The main goal is to make it easier\nto test changes on multiple different architectures. However using QEMU\nto run tests is no substitute for running tests on real hardware (or\nin a VM). See limitations below.\n\nThe implementation based on simavr.exp and on an earlier patch by\nZeck S [2] and somewhat simplified. Unlike previous attempts, test\nprograms are no compiled statically by default in order to support\nbroader set of testcases. A static compilation can be forced by setting\nCFLAGS_FOR_TARGET=-static. It also supports more targets (new targets\nshould be easy to add).\n\nNot all test that pass on real hardware pass when run under usermode\nQEMU. Some failures stem from limitations of QEMU's GDB stub - it does\nnot support non-stop mode, multiple threads, hardware watchpoints. In\nsome other cases GDB crashes, perhaps due to a bug in either GDB or QEMU.\nI have made no attempt to investigate these failures in detail.\n\nRunning all tests in gdb.base on x86_64 Linux using qemu-aarch64 I got:\n\n    # of unexpected core files\t1\n    # of expected passes\t66182\n    # of unexpected failures\t558\n    # of expected failures\t20\n    # of known failures\t\t29\n    # of untested testcases\t14\n    # of unresolved testcases\t4\n    # of unsupported tests\t146\n    # of paths in test names\t7\n    # of duplicate test names\t3\n\nRunning same set of tests using qemu-x86_64 I got:\n\n    # of unexpected core files\t1\n    # of expected passes\t64988\n    # of unexpected failures\t2527\n    # of expected failures\t20\n    # of known failures\t\t29\n    # of untested testcases\t8\n    # of unresolved testcases\t5\n    # of unsupported tests\t174\n    # of paths in test names\t7\n    # of duplicate test names\t5\n\n[1]: https://inbox.sourceware.org/gdb/938d2b5574b94d9584b758eee3c0c064@ti.com/\n[2]: https://inbox.sourceware.org/gdb-patches/20231204024634.419445-3-zeck654321@gmail.com/\n\nApproved-By: Simon Marchi <simon.marchi@efficios.com>\n\nBug: https://sourceware.org/bugzilla/show_bug.cgi?id=33590",
+        "author": "janvrany",
+        "timestamp": "2026-11-20T10:37:52Z",
+        "url": "https://github.com/RTEMS/sourceware-mirror-binutils-gdb/commit/4c5680d95a9ba2ba692fb160ba6b2f90b469fdcc",
+        "files": [
+          "gdb/testsuite/boards/qemu-user.exp"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "low",
+        "matched_rules": [
+          "low-value:tests",
+          "low-value:testsuite",
+          "test-only",
+          "token:risc-v"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为低；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "4d2111cf1070ec23be4411def5df926311bdd3b3",
+        "title": "RISC-V: Add more test cases for vwsub[u].wv",
+        "body": "For vs1 not overlap the vs2 register group asm check when the vs1\ncomes from the vs2 register group.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/base/pr112431-67.c: New test.\n\t* gcc.target/riscv/rvv/base/pr112431-68.c: New test.\n\nSigned-off-by: Pan Li <pan2.li@intel.com>",
+        "author": "Incarnation-p-lee",
+        "timestamp": "2026-11-19T01:27:52Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/4d2111cf1070ec23be4411def5df926311bdd3b3",
+        "files": [
+          "gcc/testsuite/gcc.target/riscv/rvv/base/pr112431-67.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/base/pr112431-68.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "low",
+        "matched_rules": [
+          "low-value:test",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/pr112431-67.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/base/pr112431-68.c",
+          "test-only",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为低；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "245142cf7e6364a4f2774c3636150473c9e0a93b",
+        "title": "RISC-V: Add test cases for vwsubu.wv vs1 reg overlap",
+        "body": "Add test cases to ensure the vs1 of the vwsubu.wv doesn't overlap\nthe register group of the vs2.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m1.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf8.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m1.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-mf2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-mf4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m1.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-mf2.c: New test.\n\nSigned-off-by: Pan Li <pan2.li@intel.com>",
+        "author": "Incarnation-p-lee",
+        "timestamp": "2026-11-19T01:27:41Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/245142cf7e6364a4f2774c3636150473c9e0a93b",
+        "files": [
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-mf2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-mf4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-mf2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf8.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "low",
+        "matched_rules": [
+          "low-value:test",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-mf2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u16-mf4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u32-mf2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv_vs1-u8-mf8.c",
+          "test-only",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为低；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "4b41a0b5ad47ed3c7b290dfb1070a48d29005a74",
+        "title": "RISC-V: Add test cases for vwsub.wv vs1 reg overlap",
+        "body": "Add test cases to ensure the vs1 of the vwsub.wv doesn't overlap\nthe register group of the vs2.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m1.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf8.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m1.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-mf2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-mf4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m1.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m2.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m4.c: New test.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-mf2.c: New test.\n\nSigned-off-by: Pan Li <pan2.li@intel.com>",
+        "author": "Incarnation-p-lee",
+        "timestamp": "2026-11-19T01:27:41Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/4b41a0b5ad47ed3c7b290dfb1070a48d29005a74",
+        "files": [
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-mf2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-mf4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-mf2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m1.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf2.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf8.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "low",
+        "matched_rules": [
+          "low-value:test",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-mf2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i16-mf4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i32-mf2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m1.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf2.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv_vs1-i8-mf8.c",
+          "test-only",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为低；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    },
+    {
+      "update": {
+        "repository": "gcc-mirror/gcc",
+        "kind": "commit",
+        "status": "merged",
+        "sha": "adbac8a0978e1a985dea4ce3c67ab1d381b8688e",
+        "title": "RISC-V: Adjust vwsub[u].wv m4 test cases for reg overlap",
+        "body": "After the Wn4 constraint is taken for the operand 3 (aka vs2) of the\nvwsub[u].wv, the register allocation of the m4 test cases changes\nunder high register pressure.  The vs1 still overlaps the highest part\nof the vd and doesn't overlap the vs2 register group, which is the same\nas the vfwsub.wv.\n\n  vwsub.wv v16,v0,v20\n\nThus, adjust the asm check of these test cases.\n\ngcc/testsuite/ChangeLog:\n\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i8-m4.c: Adjust\n\tasm check.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i16-m4.c: Ditto.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i32-m4.c: Ditto.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u8-m4.c: Ditto.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u16-m4.c: Ditto.\n\t* gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u32-m4.c: Ditto.\n\nSigned-off-by: Pan Li <pan2.li@intel.com>",
+        "author": "Incarnation-p-lee",
+        "timestamp": "2026-11-19T01:27:41Z",
+        "url": "https://github.com/gcc-mirror/gcc/commit/adbac8a0978e1a985dea4ce3c67ab1d381b8688e",
+        "files": [
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i16-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i32-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i8-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u16-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u32-m4.c",
+          "gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u8-m4.c"
+        ],
+        "pull_request": null
+      },
+      "rules": {
+        "category": "other",
+        "importance": "low",
+        "matched_rules": [
+          "low-value:test",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i16-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i32-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsub_wv-i8-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u16-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u32-m4.c",
+          "path:gcc/testsuite/gcc.target/riscv/rvv/autovec/group_overlap/vwsubu_wv-u8-m4.c",
+          "test-only",
+          "token:risc-v",
+          "token:riscv"
+        ],
+        "packaging_candidate": false
+      },
+      "analysis_mode": "rules-only",
+      "summary_zh": "检测到 RISC-V 其他变更相关更新，请结合原始标题和链接核对。",
+      "impact_zh": "规则优先级为低；未验证构建、运行或发布状态。",
+      "packaging_advice_zh": "保留跟踪，暂不列为优先打包候选；需结合实际版本和测试结果人工评估。",
+      "analysis_warning": "LLM 请求失败或响应无效，使用规则结果。",
+      "llm_assessment": null
+    }
+  ]
+}
